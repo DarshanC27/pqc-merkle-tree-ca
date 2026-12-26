@@ -43,7 +43,7 @@ The formats and rules follow [revision 09 of the IETF draft](https://datatracker
 
 ## Tests
 
-`python run.py tests` first plays all ten steps in real containers, then runs 170 tests. The tree must match the worked examples in the draft. Every entry must verify in every tree of 1 to 1,000 entries. Every pair of sizes up to 200 must pass the consistency check. Changing any byte of a proof must make it fail. Each attack must be refused by the complete code, and must succeed against a copy with the matching check deleted. Randomly damaged certificates, updates and requests must never make anyone believe or sign something false. The last output is in [results/tests.txt](results/tests.txt).
+`python run.py tests` first plays all ten steps in real containers, then runs 171 tests. The tree must match the worked examples in the draft. Every entry must verify in every tree of 1 to 1,000 entries. Every pair of sizes up to 200 must pass the consistency check. Changing any byte of a proof must make it fail. Each attack must be refused by the complete code, and must succeed against a copy with the matching check deleted. Randomly damaged certificates, updates and requests must never make anyone believe or sign something false. The last output is in [results/tests.txt](results/tests.txt).
 
 ## Limits
 
