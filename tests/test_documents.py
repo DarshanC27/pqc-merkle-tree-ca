@@ -1,4 +1,5 @@
-"""The README, the report and the pages quote only numbers that are in the saved results."""
+"""The README, the report and the pages quote the saved results. Checked here: everything that comes out the same in every
+run. Measured times don't, so a new full run may differ from the times in REPORT.md."""
 import json
 import re
 from pathlib import Path
@@ -23,8 +24,8 @@ def test_the_documents_quote_the_saved_run(saved, name):
     facts = [report.number(saved.small["sum"]), report.number(saved.ordinary["sum"]), f"All {len(saved.attacks)} attacks were refused by the client or the co-signers", daily]
     if name == "REPORT.md":
         facts += [report.number(saved.large["sum"]), report.number(saved.small["sent"]), report.number(saved.ordinary["sent"]), report.number(saved.sizes["landmark_update"]["hash_bytes"])]
-        facts += [f"| {s} s | {middle:.1f} s | {longest:.1f} s |" for s, (middle, longest) in saved.noticed().items()]
-        facts += [f"| {s['median_ms']:.2f} | {s['p95_ms']:.2f} |" for s in saved.timing["steps"].values()]
+        facts += [f"| {report.number(t['entries'])} | {t['whole']['proof_max']} | {report.number(t['whole']['small']['sum'])} |" for t in saved.sizes["trees"]]
+        facts += [f"| {a['title']} | {a['victim']} |" for a in saved.attacks]
         facts += [f"| {report.shown(a['share'])}% | {report.shown(b['share'])}% |" for a, b in zip(saved.simulate["rows"][::2], saved.simulate["rows"][1::2])]
     assert [f for f in facts if f not in text] == []
 

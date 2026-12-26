@@ -34,7 +34,7 @@ In the live demo these parts run in 10 containers on two closed networks. The cl
 - **What is counted.** The handshake signature and the server's own key are counted on both sides, because both designs need them.
 - **Updates.** A model of time with 10,000 clients and a fixed random seed. There are no sockets in it. Certificates live 7 days and are renewed after 75% of that time, as the draft suggests. The same shares can be calculated without chance. All twelve results agree with the calculation to within 0.1 percentage points.
 - **Attacks.** Each attack runs against the complete code, and against 25 copies in which one line, one check, was deleted.
-- **Times.** Python in one container, on a laptop that was busy with other work. They are good for comparing steps and not for judging speed.
+- **Times.** Python in one container, on a laptop that was busy with other work. They show which steps are heavy and which are light. They are no judgement on speed.
 
 ## Results
 
@@ -133,7 +133,15 @@ The live demo played 8 tricks over the network, with real containers. The client
 
 ### The monitor
 
-In the live demo the monitor looks every second. It reported a certificate for a name that nobody had asked for after 0.6 seconds.
+The authority issued 20 certificates for names that nobody had asked for. Three monitors watched the same log, and each of them reported all 20. Time from the log entry to the alarm, with a checkpoint every second:
+
+| The monitor looks every | Median | Longest |
+|---|---:|---:|
+| 1 s | 0.5 s | 1.0 s |
+| 5 s | 2.8 s | 5.4 s |
+| 10 s | 6.2 s | 10.3 s |
+
+The longest possible time is one checkpoint interval plus one interval of the monitor. In this run the monitor that looks every 1 s always looked within 0.1 s after a checkpoint, so its figures are lucky.
 
 A client can accept such a certificate in the meantime. A monitor makes misuse visible. It doesn't prevent it.
 
@@ -141,16 +149,16 @@ A client can accept such a certificate in the meantime. A monitor makes misuse v
 
 | Step | Median (ms) | 95% are below (ms) |
 |---|---:|---:|
-| Issue one certificate (check the request, write the entry to disk) | 0.73 | 3.28 |
-| Make a checkpoint (authority and two co-signers: consistency proofs and signatures) | 7.54 | 19.67 |
-| Check a landmark update (client) | 0.65 | 2.08 |
-| Check the small form (client, with the handshake signature) | 0.74 | 4.56 |
-| Check the large form (client, with the handshake signature) | 1.33 | 10.05 |
-| Check the five signatures of an ordinary connection | 0.69 | 7.63 |
-| One ML-DSA-44 signature check | 0.12 | 0.19 |
-| Read and check 1,000 log entries (monitor) | 47.31 | 60.08 |
+| Issue one certificate (check the request, write the entry to disk) | 0.47 | 1.22 |
+| Make a checkpoint (authority and two co-signers: consistency proofs and signatures) | 3.47 | 6.54 |
+| Check a landmark update (client) | 0.42 | 0.76 |
+| Check the small form (client, with the handshake signature) | 0.41 | 0.87 |
+| Check the large form (client, with the handshake signature) | 1.17 | 4.29 |
+| Check the five signatures of an ordinary connection | 0.64 | 3.22 |
+| One ML-DSA-44 signature check | 0.12 | 0.42 |
+| Read and check 1,000 log entries (monitor) | 38.84 | 57.62 |
 
-Checking a proof of 20 hashes took 0.04 ms, and checking one signature took 0.12 ms. A complete check of the small form took 0.74 ms. Most of that is Python code that decodes the certificate and applies the other rules. For that reason the small form isn't faster here than five signature checks in OpenSSL. Its advantage is size.
+Checking a proof of 20 hashes took 0.03 ms, and checking one signature took 0.12 ms. A complete check of the small form took 0.41 ms, and the five signatures of an ordinary connection took 0.64 ms. The difference between these last two says little. The first includes decoding the certificate in Python, the second only the signatures in OpenSSL, and both change with the load on the laptop. The advantage that doesn't change is size.
 
 ## What follows the draft
 

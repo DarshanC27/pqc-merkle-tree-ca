@@ -842,8 +842,8 @@
  "ordinary_certificate_bytes": 8880,
  "build": {
   "entries": 1048576,
-  "seconds": 16.8,
-  "peak_memory_mib": 104
+  "seconds": 6.4,
+  "peak_memory_mib": 105
  },
  "expected": {
   "ordinary": 14724,

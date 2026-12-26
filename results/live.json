@@ -1,5 +1,5 @@
 {
- "seconds": 152.0,
+ "seconds": 87.9,
  "preloaded_entries": 1000,
  "containers": 10,
  "steps": [
@@ -14,20 +14,20 @@
    "step": 2,
    "title": "The authority added one entry to its log",
    "ok": true,
-   "index": 2710
+   "index": 1900
   },
   {
    "step": 3,
    "title": "A checkpoint holds the entry, signed by the authority",
    "ok": true,
-   "size": 2721,
-   "root": "64cbf500ff591bb59be90a692d5b2e400f008ef4818b12a21fa13bbc136db0ab"
+   "size": 1901,
+   "root": "922e7c82f0186acbc73b510754cb10d90162bebde1eca03f61d89f8ad357f040"
   },
   {
    "step": 4,
    "title": "The monitor rebuilt the log and found nothing wrong",
    "ok": true,
-   "entries": 3041,
+   "entries": 2021,
    "signed_views_checked": 5,
    "alerts": 0
   },
@@ -35,23 +35,23 @@
    "step": 5,
    "title": "Both co-signers checked the old tree, then signed the new one",
    "ok": true,
-   "size": 2721,
-   "had_seen": 2670
+   "size": 1901,
+   "had_seen": 1860
   },
   {
    "step": 6,
    "title": "Client 1 fetched and checked the landmarks",
    "ok": true,
-   "client_1": 13,
+   "client_1": 7,
    "client_2": null,
-   "client_3": 7
+   "client_3": 4
   },
   {
    "step": 7,
    "title": "The proof in the small form was measured",
    "ok": true,
-   "small": 1782,
-   "large": 8999
+   "small": 1749,
+   "large": 8871
   },
   {
    "step": 8,
@@ -69,10 +69,10 @@
    "title": "Every client checked its certificate and accepted it",
    "ok": true,
    "received": [
-    4248,
-    11465,
-    11465,
-    4248
+    4215,
+    11337,
+    11337,
+    4215
    ]
   },
   {
@@ -87,13 +87,13 @@
    "client": 1,
    "state": "up to date",
    "offers": [
-    "32473.10.2.1.13"
+    "32473.10.2.1.7"
    ],
-   "received": 4248,
+   "received": 4215,
    "accepted": true,
    "form": "landmark",
-   "certificate": 1782,
-   "serial": "0x1000000000a96"
+   "certificate": 1749,
+   "serial": "0x100000000076c"
   },
   {
    "client": 2,
@@ -101,35 +101,35 @@
    "offers": [
     "32473.10"
    ],
-   "received": 11465,
+   "received": 11337,
    "accepted": true,
    "form": "standalone",
-   "certificate": 8999,
-   "serial": "0x1000000000a96"
+   "certificate": 8871,
+   "serial": "0x100000000076c"
   },
   {
    "client": 3,
    "state": "an old landmark",
    "offers": [
-    "32473.10.2.1.7"
+    "32473.10.2.1.4"
    ],
-   "received": 11465,
+   "received": 11337,
    "accepted": true,
    "form": "standalone",
-   "certificate": 8999,
-   "serial": "0x1000000000a96"
+   "certificate": 8871,
+   "serial": "0x100000000076c"
   },
   {
    "client": 3,
    "state": "after an update",
    "offers": [
-    "32473.10.2.1.16"
+    "32473.10.2.1.8"
    ],
-   "received": 4248,
+   "received": 4215,
    "accepted": true,
    "form": "landmark",
-   "certificate": 1782,
-   "serial": "0x1000000000a96"
+   "certificate": 1749,
+   "serial": "0x100000000076c"
   }
  ],
  "reach": {
@@ -144,9 +144,9 @@
    "trick": "one byte of the proof changed, small form",
    "client": 1,
    "offers": [
-    "32473.10.2.1.13"
+    "32473.10.2.1.7"
    ],
-   "received": 4248,
+   "received": 4215,
    "accepted": false,
    "reason": "the proof doesn't lead to the landmark's hash"
   },
@@ -156,7 +156,7 @@
    "offers": [
     "32473.10"
    ],
-   "received": 11465,
+   "received": 11337,
    "accepted": false,
    "reason": "the authority hasn't signed this tree"
   },
@@ -164,9 +164,9 @@
    "trick": "the shop's certificate without the shop's key",
    "client": 1,
    "offers": [
-    "32473.10.2.1.13"
+    "32473.10.2.1.7"
    ],
-   "received": 4248,
+   "received": 4215,
    "accepted": false,
    "reason": "the server doesn't hold the certificate's key"
   },
@@ -174,7 +174,7 @@
    "trick": "a made-up certificate",
    "client": 1,
    "offers": [
-    "32473.10.2.1.13"
+    "32473.10.2.1.7"
    ],
    "received": 11369,
    "accepted": false,
@@ -186,7 +186,7 @@
    "offers": [
     "32473.10"
    ],
-   "received": 4248,
+   "received": 4215,
    "accepted": false,
    "reason": "the authority hasn't signed this tree"
   },
@@ -200,12 +200,12 @@
    "trick": "the authority issues for a name that isn't on the list",
    "accepted": false,
    "reason": "the monitor reported bank.test",
-   "noticed_after_seconds": 0.57
+   "noticed_after_seconds": 0.98
   },
   {
    "trick": "the authority changes entry 5 of its log",
    "accepted": false,
-   "reason": "the tree of 5732 doesn't contain the tree of 5692 that was signed before",
+   "reason": "the tree of 3862 doesn't contain the tree of 3822 that was signed before",
    "co_signers_that_refused": 2
   }
  ]

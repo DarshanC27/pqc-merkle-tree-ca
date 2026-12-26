@@ -49,6 +49,13 @@ class Results:
         """{seconds between looks: (median, longest)} from the certificate's entry to the monitor's alarm."""
         return {r["looks_every_seconds"]: (median(r["after_issue"]), max(r["after_issue"])) for r in (self.monitor or {"rows": []})["rows"]}
 
+    def in_step(self):
+        """Monitors that happened to look soon after every checkpoint. Two regular timers can stay in step for a whole run."""
+        rows = self.monitor["rows"] if self.monitor else []
+        text = "".join(f" In this run the monitor that looks every {r['looks_every_seconds']:g} s always looked within {max(r['after_checkpoint']):.1f} s after a checkpoint, so its figures are lucky."
+                       for r in rows if max(r["after_checkpoint"]) < r["looks_every_seconds"] / 2)
+        return "The longest possible time is one checkpoint interval plus one interval of the monitor." + text
+
 
 def results_page(r):
     of = lambda count, *names: sum(n for name, n in count["parts"] if any(name.startswith(x) for x in names))
@@ -97,16 +104,17 @@ def results_page(r):
                   note=f"{len(r.attacks)} attacks on the client and the co-signers. {len(r.checks['checks'])} checks were deleted one at a time from a copy of the code. This shows that each check does work that no other check does."),
     ]
     if noticed:
-        parts.append(k.section(f"A monitor that looks every second noticed a surprise certificate after {noticed[1][0]:.1f} seconds",
-                               k.bars([(f"Looks every {s} s", list(v)) for s, v in noticed.items()], series=("Median", "Longest"), unit="s", digits=1),
-                               "The time is close to half of the monitor's interval plus the wait for the next checkpoint. A client may accept the certificate during that time, so a monitor finds misuse but doesn't prevent it.",
-                               note=f"{r.monitor['trials']} certificates for a name that nobody asked for, with a checkpoint every second, in real containers."))
+        slowest = max(noticed)
+        parts.append(k.section(f"Every surprise certificate was noticed: after {noticed[slowest][0]:.1f} seconds if the monitor looks every {slowest:g}",
+                               k.bars([(f"Looks every {s:g} s", list(v)) for s, v in noticed.items()], series=("Median", "Longest"), unit="s", digits=1),
+                               r.in_step() + " A client may accept the certificate during that time. A monitor finds misuse but doesn't prevent it.",
+                               note=f"{r.monitor['trials']} certificates for names that nobody had asked for, with a checkpoint every second, in real containers."))
     parts += [
         k.section(f"Checking a proof takes {ms(proof_check)} ms, and checking one signature {ms(steps['one ML-DSA-44 signature check']['median_ms'])} ms",
                   k.table(["Step", "Median (ms)", "95% are below (ms)"], [(name[0].upper() + name[1:], s["median_ms"], s["p95_ms"]) for name, s in steps.items()], f"A log of {number(r.timing['log_entries'])} entries, one process, no network."),
                   k.table(["Entries in the tree", "Make a proof (ms)", "Check a proof (ms)", "Check consistency (ms)"], [(number(s["entries"]), s["make_proof"]["median_ms"], s["check_proof"]["median_ms"], s["check_consistency"]["median_ms"]) for s in r.timing["by_size"]], "Median times for the tree alone."),
-                  f"A complete check of the small form took {ms(steps['check the small form (client, with the handshake signature)']['median_ms'])} ms. Most of that is Python code that decodes the certificate and applies the other rules. "
-                  "For that reason the small form isn't faster here than the five signature checks of an ordinary connection. What it saves is bytes.",
+                  f"A complete check of the small form took {ms(steps['check the small form (client, with the handshake signature)']['median_ms'])} ms, and the five signatures of an ordinary connection {ms(steps['check the five signatures of an ordinary connection']['median_ms'])} ms. "
+                  "Don't read much into that difference. The first figure includes decoding the certificate in Python, the second only the signatures, and both change with the load on the laptop. What the small form saves for certain is bytes.",
                   note="Python on one laptop, in a container, while other programs were running. Use the times to compare the steps, not as a speed record."),
         k.section("How it was measured",
                   "The authority, two co-signers, a monitor, a publisher, a web server and three clients ran in separate containers on two closed networks. The code follows revision 09 of the IETF draft draft-ietf-plants-merkle-tree-certs. The tree code matches the worked examples in the draft, "

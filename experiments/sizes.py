@@ -4,6 +4,7 @@ The ordinary certificates are made by the `cryptography` package, the others by 
 size is the length of a part taken out of an encoded certificate.
 """
 import datetime
+import itertools
 import json
 import random
 import resource
@@ -28,9 +29,9 @@ def ordinary():
     """An ordinary ML-DSA-44 chain as a web server sends it today: its certificate with two SCTs, and an intermediate."""
     keys = {n: MLDSA44PrivateKey.generate() for n in ("root", "intermediate", "server", "log 1", "log 2")}
     name = lambda text: x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, text)])
-    start = datetime.datetime.fromtimestamp(NOW, datetime.timezone.utc)
+    start, serials = datetime.datetime.fromtimestamp(NOW, datetime.timezone.utc), itertools.count(1 << 152)  # 20 bytes, the longest that RFC 5280 allows
     base = lambda subject, issuer, key: (x509.CertificateBuilder().subject_name(subject).issuer_name(issuer).public_key(key.public_key())
-                                         .serial_number(x509.random_serial_number()).not_valid_before(start).not_valid_after(start + datetime.timedelta(days=7)))
+                                         .serial_number(next(serials)).not_valid_before(start).not_valid_after(start + datetime.timedelta(days=7)))
     middle = (base(name("Lab Intermediate"), name("Lab Root"), keys["intermediate"])
               .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True).sign(keys["root"], None))
     # RFC 6962 section 3.3: version, log ID, time, no extensions, signature scheme (0x0904 is ML-DSA-44 in TLS), signature.
