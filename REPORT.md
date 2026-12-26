@@ -192,7 +192,7 @@ The code follows `draft-ietf-plants-merkle-tree-certs-09` of 2 December 2026. Th
 - **A draft.** Details can change before the IETF publishes it.
 - **Not TLS.** The byte counts leave out TCP, TLS records and the key exchange.
 - **The timestamps in the ordinary chain are a model.** Today's certificate logs don't sign with ML-DSA. The signed timestamps have the usual fields with a signature of the right size.
-- **Expiry of landmarks isn't signed.** A client learns from the publisher when a landmark expires. A dishonest publisher could stretch that time. This matters only if the authority has also issued a certificate that lives too long, because the certificate's own dates are always checked.
+- **Expiry of landmarks isn't signed.** The draft leaves the way landmarks are published open. In this project the client learns the expiry time from the publisher, without a signature. A dishonest publisher could stretch it. That matters only if the authority has also issued a certificate that lives too long, because the certificate's own dates are always checked.
 - **The co-signers and the monitor are honest here.** If the authority and both co-signers work together, they can show a client a false tree. The draft has the same limit. More independent co-signers make it harder.
 - **The update experiment is simple.** Visits, updates and renewals are spread evenly over time. Real browsers sleep, travel and go offline.
 - **31 attacks aren't all attacks.** They cover the cheating that the draft describes. No fuzzing was done.
