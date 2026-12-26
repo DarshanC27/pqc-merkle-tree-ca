@@ -1,0 +1,165 @@
+{
+ "quick": false,
+ "steps": {
+  "issue one certificate (check the request, write the entry to disk)": {
+   "median_ms": 0.7263,
+   "p5_ms": 0.5217,
+   "p95_ms": 3.2832,
+   "runs": 300
+  },
+  "make a checkpoint (authority and two co-signers: consistency proofs and signatures)": {
+   "median_ms": 7.5368,
+   "p5_ms": 3.277,
+   "p95_ms": 19.6668,
+   "runs": 300
+  },
+  "check a landmark update (client)": {
+   "median_ms": 0.6466,
+   "p5_ms": 0.4849,
+   "p95_ms": 2.0823,
+   "runs": 300
+  },
+  "check the small form (client, with the handshake signature)": {
+   "median_ms": 0.7434,
+   "p5_ms": 0.608,
+   "p95_ms": 4.5614,
+   "runs": 300
+  },
+  "check the large form (client, with the handshake signature)": {
+   "median_ms": 1.3321,
+   "p5_ms": 1.0894,
+   "p95_ms": 10.0483,
+   "runs": 300
+  },
+  "check the five signatures of an ordinary connection": {
+   "median_ms": 0.6912,
+   "p5_ms": 0.5707,
+   "p95_ms": 7.6321,
+   "runs": 300
+  },
+  "one ML-DSA-44 signature check": {
+   "median_ms": 0.1168,
+   "p5_ms": 0.0907,
+   "p95_ms": 0.1869,
+   "runs": 300
+  },
+  "read and check 1,000 log entries (monitor)": {
+   "median_ms": 47.3109,
+   "p5_ms": 38.9029,
+   "p95_ms": 60.0808,
+   "runs": 50
+  }
+ },
+ "by_size": [
+  {
+   "entries": 1000,
+   "root": {
+    "median_ms": 0.0144,
+    "p5_ms": 0.0131,
+    "p95_ms": 0.0225,
+    "runs": 300
+   },
+   "make_proof": {
+    "median_ms": 0.0409,
+    "p5_ms": 0.0374,
+    "p95_ms": 0.0668,
+    "runs": 300
+   },
+   "check_proof": {
+    "median_ms": 0.0189,
+    "p5_ms": 0.017,
+    "p95_ms": 0.0777,
+    "runs": 300
+   },
+   "check_consistency": {
+    "median_ms": 0.0212,
+    "p5_ms": 0.0195,
+    "p95_ms": 0.0981,
+    "runs": 300
+   }
+  },
+  {
+   "entries": 10000,
+   "root": {
+    "median_ms": 0.0133,
+    "p5_ms": 0.0124,
+    "p95_ms": 0.0203,
+    "runs": 300
+   },
+   "make_proof": {
+    "median_ms": 0.0586,
+    "p5_ms": 0.0524,
+    "p95_ms": 0.2618,
+    "runs": 300
+   },
+   "check_proof": {
+    "median_ms": 0.0262,
+    "p5_ms": 0.0237,
+    "p95_ms": 0.0608,
+    "runs": 300
+   },
+   "check_consistency": {
+    "median_ms": 0.0247,
+    "p5_ms": 0.0226,
+    "p95_ms": 0.0476,
+    "runs": 300
+   }
+  },
+  {
+   "entries": 100000,
+   "root": {
+    "median_ms": 0.0156,
+    "p5_ms": 0.0141,
+    "p95_ms": 0.0232,
+    "runs": 300
+   },
+   "make_proof": {
+    "median_ms": 0.0772,
+    "p5_ms": 0.0687,
+    "p95_ms": 0.1588,
+    "runs": 300
+   },
+   "check_proof": {
+    "median_ms": 0.0346,
+    "p5_ms": 0.0296,
+    "p95_ms": 0.0892,
+    "runs": 300
+   },
+   "check_consistency": {
+    "median_ms": 0.0396,
+    "p5_ms": 0.0356,
+    "p95_ms": 0.0824,
+    "runs": 300
+   }
+  },
+  {
+   "entries": 1000000,
+   "root": {
+    "median_ms": 0.0186,
+    "p5_ms": 0.0161,
+    "p95_ms": 0.075,
+    "runs": 300
+   },
+   "make_proof": {
+    "median_ms": 0.1018,
+    "p5_ms": 0.0877,
+    "p95_ms": 0.2137,
+    "runs": 300
+   },
+   "check_proof": {
+    "median_ms": 0.0373,
+    "p5_ms": 0.0339,
+    "p95_ms": 0.09,
+    "runs": 300
+   },
+   "check_consistency": {
+    "median_ms": 0.0473,
+    "p5_ms": 0.0423,
+    "p95_ms": 0.1626,
+    "runs": 300
+   }
+  }
+ ],
+ "log_entries": 100000,
+ "fill_seconds": 23.9
+}

@@ -3,7 +3,6 @@
 It plays the ten steps of the design once and writes what really happened to a JSON file.
 """
 import json
-import os
 import random
 import subprocess
 import time
@@ -121,8 +120,8 @@ class Live:
         checkpoints = [x for x in self.log("ca") if x["what"] == "checkpoint"]
         holds = next(x for x in checkpoints if x["size"] > issued["index"])
         step(3, "A checkpoint holds the entry, signed by the authority", "32473.10" in holds["signed_by"], size=holds["size"], root=holds["root"])
-        watched = self.wait("the monitor", lambda: (r := self.ask("monitor", "http://127.0.0.1:8080/alerts")).get("size", 0) >= holds["size"] and r)
-        step(4, "The monitor rebuilt the log and found nothing wrong", not watched["alerts"] and watched["agreed"] == watched["views"],
+        watched = self.wait("the monitor", lambda: (r := self.ask("monitor", "http://127.0.0.1:8080/alerts")).get("size", 0) >= holds["size"] and r["agreed"] == r["views"] and r)
+        step(4, "The monitor rebuilt the log and found nothing wrong", not watched["alerts"],
              entries=watched["size"], signed_views_checked=watched["views"], alerts=len(watched["alerts"]))
         signed = {n: [x for x in self.log(n) if x["what"] == "signed"] for n in ("cosigner-a", "cosigner-b")}
         step(5, "Both co-signers checked the old tree, then signed the new one", all(any(x["size"] == holds["size"] for x in s) for s in signed.values()),

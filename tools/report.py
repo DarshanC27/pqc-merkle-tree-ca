@@ -42,7 +42,7 @@ class Results:
 
     def noticed(self):
         """{seconds between looks: (median, longest)} from the certificate's entry to the monitor's alarm."""
-        return {r["looks_every_seconds"]: (median(r["after_issue"]), max(r["after_issue"])) for r in self.monitor["rows"]}
+        return {r["looks_every_seconds"]: (median(r["after_issue"]), max(r["after_issue"])) for r in (self.monitor or {"rows": []})["rows"]}
 
 
 def results_page(r):
@@ -55,7 +55,7 @@ def results_page(r):
     refused = sum(a["refused"] for a in r.attacks)
     through = {a["name"]: c["check"] for c in r.checks["checks"] for a in r.attacks if a["name"] in c["aimed_at_it"] and a["name"] in c["gets_through"]}
     update = r.sizes["landmark_update"]
-    steps, noticed = r.timing["steps"], r.noticed() if r.monitor else {}
+    steps, noticed = r.timing["steps"], r.noticed()
     daily = r.share[("every day", "hourly", False)], r.share[("every day", "hourly", True)]
     proof_check = r.timing["by_size"][-1]["check_proof"]["median_ms"]
     ms = lambda x: f"{x:.2f}"

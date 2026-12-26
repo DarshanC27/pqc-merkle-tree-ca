@@ -1,0 +1,519 @@
+{
+ "attacks": [
+  {
+   "name": "altered_proof_small",
+   "title": "One byte of the proof is changed (small form)",
+   "kind": "altered proof",
+   "victim": "client",
+   "refused": true,
+   "reason": "the proof doesn't lead to the landmark's hash"
+  },
+  {
+   "name": "altered_proof_large",
+   "title": "One byte of the proof is changed (large form)",
+   "kind": "altered proof",
+   "victim": "client",
+   "refused": true,
+   "reason": "the authority hasn't signed this tree"
+  },
+  {
+   "name": "wrong_root",
+   "title": "A made-up certificate, sent as if it were under a real landmark",
+   "kind": "wrong root",
+   "victim": "client",
+   "refused": true,
+   "reason": "the proof doesn't lead to the landmark's hash"
+  },
+  {
+   "name": "made_up_signatures",
+   "title": "A made-up certificate with made-up signatures",
+   "kind": "wrong root",
+   "victim": "client",
+   "refused": true,
+   "reason": "the authority hasn't signed this tree"
+  },
+  {
+   "name": "expired_landmark",
+   "title": "A certificate that is valid for ten years, under a landmark that has expired",
+   "kind": "old landmark",
+   "victim": "client",
+   "refused": true,
+   "reason": "the authority hasn't signed this tree"
+  },
+  {
+   "name": "expired_certificate",
+   "title": "An expired certificate",
+   "kind": "old certificate",
+   "victim": "client",
+   "refused": true,
+   "reason": "outside the certificate's dates"
+  },
+  {
+   "name": "other_site",
+   "title": "A good certificate, but for another site",
+   "kind": "stolen identity",
+   "victim": "client",
+   "refused": true,
+   "reason": "the certificate isn't for shop.test"
+  },
+  {
+   "name": "stolen_certificate",
+   "title": "A copied certificate, without its private key",
+   "kind": "stolen identity",
+   "victim": "client",
+   "refused": true,
+   "reason": "the server doesn't hold the certificate's key"
+  },
+  {
+   "name": "revoked",
+   "title": "A revoked certificate",
+   "kind": "revoked",
+   "victim": "client",
+   "refused": true,
+   "reason": "this serial number was revoked"
+  },
+  {
+   "name": "revoked_with_new_serial",
+   "title": "A revoked certificate under another serial number",
+   "kind": "revoked",
+   "victim": "client",
+   "refused": true,
+   "reason": "the entry is outside the subtree"
+  },
+  {
+   "name": "one_cosigner",
+   "title": "Only one of the two co-signers has signed",
+   "kind": "too few co-signatures",
+   "victim": "client",
+   "refused": true,
+   "reason": "1 of 2 co-signatures"
+  },
+  {
+   "name": "same_cosigner_twice",
+   "title": "One co-signer is listed twice",
+   "kind": "too few co-signatures",
+   "victim": "client",
+   "refused": true,
+   "reason": "co-signers out of order or listed twice"
+  },
+  {
+   "name": "authority_missing",
+   "title": "Both co-signers have signed, but the authority hasn't",
+   "kind": "too few co-signatures",
+   "victim": "client",
+   "refused": true,
+   "reason": "the authority hasn't signed this tree"
+  },
+  {
+   "name": "rewritten_history",
+   "title": "The authority changes an old entry. Both co-signers refuse, so it shows its own signature alone",
+   "kind": "rewritten history",
+   "victim": "client",
+   "refused": true,
+   "reason": "0 of 2 co-signatures"
+  },
+  {
+   "name": "two_trees",
+   "title": "Each co-signer is shown a different tree of the same size",
+   "kind": "two trees of one size",
+   "victim": "client",
+   "refused": true,
+   "reason": "1 of 2 co-signatures"
+  },
+  {
+   "name": "hidden_log",
+   "title": "The certificate is in a second log that no monitor watches",
+   "kind": "hidden log",
+   "victim": "client",
+   "refused": true,
+   "reason": "a log that this client doesn't accept"
+  },
+  {
+   "name": "other_issuer",
+   "title": "The certificate names another authority as its issuer",
+   "kind": "wrong contents",
+   "victim": "client",
+   "refused": true,
+   "reason": "another authority is named as the issuer"
+  },
+  {
+   "name": "unknown_critical_extension",
+   "title": "A critical extension that the client doesn't know",
+   "kind": "wrong contents",
+   "victim": "client",
+   "refused": true,
+   "reason": "a critical extension that this client doesn't know"
+  },
+  {
+   "name": "inner_algorithm",
+   "title": "The algorithm inside the certificate is changed",
+   "kind": "changed encoding",
+   "victim": "client",
+   "refused": true,
+   "reason": "the certificate names a different signature algorithm"
+  },
+  {
+   "name": "outer_algorithm",
+   "title": "The algorithm outside the signed part is changed",
+   "kind": "changed encoding",
+   "victim": "client",
+   "refused": true,
+   "reason": "the outer signature algorithm is different"
+  },
+  {
+   "name": "after_proof",
+   "title": "Extra bytes after the proof",
+   "kind": "changed encoding",
+   "victim": "client",
+   "refused": true,
+   "reason": "extra bytes after the proof"
+  },
+  {
+   "name": "after_certificate",
+   "title": "Extra bytes after the certificate",
+   "kind": "changed encoding",
+   "victim": "client",
+   "refused": true,
+   "reason": "extra bytes after the certificate"
+  },
+  {
+   "name": "false_tree",
+   "title": "The publisher makes up a whole tree",
+   "kind": "false landmark",
+   "victim": "client",
+   "refused": true,
+   "reason": "the authority hasn't signed this tree"
+  },
+  {
+   "name": "false_landmark",
+   "title": "A real checkpoint with one false landmark",
+   "kind": "false landmark",
+   "victim": "client",
+   "refused": true,
+   "reason": "a landmark isn't part of the co-signed tree"
+  },
+  {
+   "name": "landmark_cosigner_twice",
+   "title": "A landmark update that lists one co-signer twice",
+   "kind": "false landmark",
+   "victim": "client",
+   "refused": true,
+   "reason": "a co-signer is listed twice"
+  },
+  {
+   "name": "ask_changed_past",
+   "title": "A longer tree in which an old entry was changed",
+   "kind": "rewritten history",
+   "victim": "co-signer",
+   "refused": true,
+   "reason": "the tree of 9 doesn't contain the tree of 6 that was signed before"
+  },
+  {
+   "name": "ask_same_size",
+   "title": "A different tree of the same size",
+   "kind": "two trees of one size",
+   "victim": "co-signer",
+   "refused": true,
+   "reason": "the tree of 6 doesn't contain the tree of 6 that was signed before"
+  },
+  {
+   "name": "ask_smaller",
+   "title": "An older, smaller tree",
+   "kind": "rewritten history",
+   "victim": "co-signer",
+   "refused": true,
+   "reason": "the tree of 4 doesn't contain the tree of 6 that was signed before"
+  },
+  {
+   "name": "ask_stranger",
+   "title": "A tree from a stranger who isn't the authority",
+   "kind": "stranger",
+   "victim": "co-signer",
+   "refused": true,
+   "reason": "the authority didn't sign this checkpoint"
+  },
+  {
+   "name": "ask_false_subtree",
+   "title": "A real tree with a subtree that isn't part of it",
+   "kind": "false subtree",
+   "victim": "co-signer",
+   "refused": true,
+   "reason": "[0, 4) isn't part of this tree"
+  },
+  {
+   "name": "ask_unknown_log",
+   "title": "A tree of a log that the co-signer doesn't follow",
+   "kind": "hidden log",
+   "victim": "co-signer",
+   "refused": true,
+   "reason": "a log that this co-signer doesn't follow"
+  }
+ ],
+ "refused": 31,
+ "checks": [
+  {
+   "check": "nothing-after-certificate",
+   "file": "client.py",
+   "gets_through": [
+    "after_certificate"
+   ],
+   "aimed_at_it": [
+    "after_certificate"
+   ]
+  },
+  {
+   "check": "inner-algorithm",
+   "file": "client.py",
+   "gets_through": [
+    "inner_algorithm"
+   ],
+   "aimed_at_it": [
+    "inner_algorithm"
+   ]
+  },
+  {
+   "check": "outer-algorithm",
+   "file": "client.py",
+   "gets_through": [
+    "outer_algorithm"
+   ],
+   "aimed_at_it": [
+    "outer_algorithm"
+   ]
+  },
+  {
+   "check": "not-revoked",
+   "file": "client.py",
+   "gets_through": [
+    "revoked"
+   ],
+   "aimed_at_it": [
+    "revoked"
+   ]
+  },
+  {
+   "check": "known-log",
+   "file": "client.py",
+   "gets_through": [
+    "hidden_log"
+   ],
+   "aimed_at_it": [
+    "hidden_log"
+   ]
+  },
+  {
+   "check": "issuer",
+   "file": "client.py",
+   "gets_through": [
+    "other_issuer"
+   ],
+   "aimed_at_it": [
+    "other_issuer"
+   ]
+  },
+  {
+   "check": "landmark-not-expired",
+   "file": "client.py",
+   "gets_through": [
+    "expired_landmark"
+   ],
+   "aimed_at_it": [
+    "expired_landmark"
+   ]
+  },
+  {
+   "check": "proof-reaches-landmark",
+   "file": "client.py",
+   "gets_through": [
+    "altered_proof_small",
+    "wrong_root"
+   ],
+   "aimed_at_it": [
+    "altered_proof_small",
+    "wrong_root"
+   ]
+  },
+  {
+   "check": "dates",
+   "file": "client.py",
+   "gets_through": [
+    "expired_certificate"
+   ],
+   "aimed_at_it": [
+    "expired_certificate"
+   ]
+  },
+  {
+   "check": "name",
+   "file": "client.py",
+   "gets_through": [
+    "other_site"
+   ],
+   "aimed_at_it": [
+    "other_site"
+   ]
+  },
+  {
+   "check": "critical-extensions",
+   "file": "client.py",
+   "gets_through": [
+    "unknown_critical_extension"
+   ],
+   "aimed_at_it": [
+    "unknown_critical_extension"
+   ]
+  },
+  {
+   "check": "signature-is-valid",
+   "file": "client.py",
+   "gets_through": [
+    "altered_proof_large",
+    "made_up_signatures",
+    "two_trees",
+    "false_tree"
+   ],
+   "aimed_at_it": [
+    "altered_proof_large",
+    "made_up_signatures",
+    "two_trees"
+   ]
+  },
+  {
+   "check": "authority-signed",
+   "file": "client.py",
+   "gets_through": [
+    "authority_missing"
+   ],
+   "aimed_at_it": [
+    "authority_missing"
+   ]
+  },
+  {
+   "check": "enough-cosigners",
+   "file": "client.py",
+   "gets_through": [
+    "one_cosigner",
+    "rewritten_history",
+    "two_trees"
+   ],
+   "aimed_at_it": [
+    "one_cosigner",
+    "rewritten_history"
+   ]
+  },
+  {
+   "check": "server-holds-key",
+   "file": "client.py",
+   "gets_through": [
+    "stolen_certificate"
+   ],
+   "aimed_at_it": [
+    "stolen_certificate"
+   ]
+  },
+  {
+   "check": "landmark-cosigner-once",
+   "file": "client.py",
+   "gets_through": [
+    "landmark_cosigner_twice"
+   ],
+   "aimed_at_it": [
+    "landmark_cosigner_twice"
+   ]
+  },
+  {
+   "check": "landmark-cosigned",
+   "file": "client.py",
+   "gets_through": [
+    "false_tree"
+   ],
+   "aimed_at_it": [
+    "false_tree"
+   ]
+  },
+  {
+   "check": "landmark-in-cosigned-tree",
+   "file": "client.py",
+   "gets_through": [
+    "false_landmark"
+   ],
+   "aimed_at_it": [
+    "false_landmark"
+   ]
+  },
+  {
+   "check": "cosigner-known-log",
+   "file": "cosigner.py",
+   "gets_through": [
+    "ask_unknown_log"
+   ],
+   "aimed_at_it": [
+    "ask_unknown_log"
+   ]
+  },
+  {
+   "check": "cosigner-authority-signed",
+   "file": "cosigner.py",
+   "gets_through": [
+    "ask_stranger"
+   ],
+   "aimed_at_it": [
+    "ask_stranger"
+   ]
+  },
+  {
+   "check": "cosigner-history-unchanged",
+   "file": "cosigner.py",
+   "gets_through": [
+    "ask_changed_past",
+    "ask_same_size",
+    "ask_smaller"
+   ],
+   "aimed_at_it": [
+    "ask_changed_past",
+    "ask_same_size",
+    "ask_smaller"
+   ]
+  },
+  {
+   "check": "cosigner-subtree-in-tree",
+   "file": "cosigner.py",
+   "gets_through": [
+    "ask_false_subtree"
+   ],
+   "aimed_at_it": [
+    "ask_false_subtree"
+   ]
+  },
+  {
+   "check": "index-in-subtree",
+   "file": "merkle.py",
+   "gets_through": [
+    "revoked_with_new_serial"
+   ],
+   "aimed_at_it": [
+    "revoked_with_new_serial"
+   ]
+  },
+  {
+   "check": "nothing-after-proof",
+   "file": "proof.py",
+   "gets_through": [
+    "after_proof"
+   ],
+   "aimed_at_it": [
+    "after_proof"
+   ]
+  },
+  {
+   "check": "each-cosigner-once",
+   "file": "proof.py",
+   "gets_through": [
+    "same_cosigner_twice"
+   ],
+   "aimed_at_it": [
+    "same_cosigner_twice"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "clients": 10000,
+ "visits_each": 20,
+ "certificate_life_hours": 168.0,
+ "renewed_after_hours": 126.0,
+ "seed": 20261226,
+ "rows": [
+  {
+   "update": "every hour",
+   "landmarks": "hourly",
+   "server_keeps_old": false,
+   "share": 0.9923,
+   "lowest_round": 0.9913,
+   "highest_round": 0.9933,
+   "calculated": 0.9921
+  },
+  {
+   "update": "every hour",
+   "landmarks": "hourly",
+   "server_keeps_old": true,
+   "share": 1.0,
+   "lowest_round": 1.0,
+   "highest_round": 1.0,
+   "calculated": null
+  },
+  {
+   "update": "every hour",
+   "landmarks": "daily",
+   "server_keeps_old": false,
+   "share": 0.9012,
+   "lowest_round": 0.896,
+   "highest_round": 0.9076,
+   "calculated": 0.9008
+  },
+  {
+   "update": "every hour",
+   "landmarks": "daily",
+   "server_keeps_old": true,
+   "share": 1.0,
+   "lowest_round": 1.0,
+   "highest_round": 1.0,
+   "calculated": null
+  },
+  {
+   "update": "every day",
+   "landmarks": "hourly",
+   "server_keeps_old": false,
+   "share": 0.9012,
+   "lowest_round": 0.8956,
+   "highest_round": 0.9061,
+   "calculated": 0.9008
+  },
+  {
+   "update": "every day",
+   "landmarks": "hourly",
+   "server_keeps_old": true,
+   "share": 1.0,
+   "lowest_round": 1.0,
+   "highest_round": 1.0,
+   "calculated": null
+  },
+  {
+   "update": "every day",
+   "landmarks": "daily",
+   "server_keeps_old": false,
+   "share": 0.8105,
+   "lowest_round": 0.8029,
+   "highest_round": 0.8164,
+   "calculated": 0.8095
+  },
+  {
+   "update": "every day",
+   "landmarks": "daily",
+   "server_keeps_old": true,
+   "share": 0.9995,
+   "lowest_round": 0.9987,
+   "highest_round": 0.9999,
+   "calculated": null
+  },
+  {
+   "update": "every week",
+   "landmarks": "hourly",
+   "server_keeps_old": false,
+   "share": 0.3727,
+   "lowest_round": 0.3599,
+   "highest_round": 0.3789,
+   "calculated": 0.372
+  },
+  {
+   "update": "every week",
+   "landmarks": "hourly",
+   "server_keeps_old": true,
+   "share": 0.6207,
+   "lowest_round": 0.6083,
+   "highest_round": 0.6305,
+   "calculated": null
+  },
+  {
+   "update": "every week",
+   "landmarks": "daily",
+   "server_keeps_old": false,
+   "share": 0.3084,
+   "lowest_round": 0.2992,
+   "highest_round": 0.3169,
+   "calculated": 0.3081
+  },
+  {
+   "update": "every week",
+   "landmarks": "daily",
+   "server_keeps_old": true,
+   "share": 0.5536,
+   "lowest_round": 0.5462,
+   "highest_round": 0.5617,
+   "calculated": null
+  }
+ ]
+}

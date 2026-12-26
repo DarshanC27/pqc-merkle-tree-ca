@@ -1,0 +1,212 @@
+{
+ "seconds": 152.0,
+ "preloaded_entries": 1000,
+ "containers": 10,
+ "steps": [
+  {
+   "step": 1,
+   "title": "The web server asked for a certificate",
+   "ok": true,
+   "name": "shop.test",
+   "addresses": "10.77.3.50 to 10.77.3.10:8080"
+  },
+  {
+   "step": 2,
+   "title": "The authority added one entry to its log",
+   "ok": true,
+   "index": 2710
+  },
+  {
+   "step": 3,
+   "title": "A checkpoint holds the entry, signed by the authority",
+   "ok": true,
+   "size": 2721,
+   "root": "64cbf500ff591bb59be90a692d5b2e400f008ef4818b12a21fa13bbc136db0ab"
+  },
+  {
+   "step": 4,
+   "title": "The monitor rebuilt the log and found nothing wrong",
+   "ok": true,
+   "entries": 3041,
+   "signed_views_checked": 5,
+   "alerts": 0
+  },
+  {
+   "step": 5,
+   "title": "Both co-signers checked the old tree, then signed the new one",
+   "ok": true,
+   "size": 2721,
+   "had_seen": 2670
+  },
+  {
+   "step": 6,
+   "title": "Client 1 fetched and checked the landmarks",
+   "ok": true,
+   "client_1": 13,
+   "client_2": null,
+   "client_3": 7
+  },
+  {
+   "step": 7,
+   "title": "The proof in the small form was measured",
+   "ok": true,
+   "small": 1782,
+   "large": 8999
+  },
+  {
+   "step": 8,
+   "title": "The server chose the smallest form that each client could use",
+   "ok": true,
+   "forms": [
+    "landmark",
+    "standalone",
+    "standalone",
+    "landmark"
+   ]
+  },
+  {
+   "step": 9,
+   "title": "Every client checked its certificate and accepted it",
+   "ok": true,
+   "received": [
+    4248,
+    11465,
+    11465,
+    4248
+   ]
+  },
+  {
+   "step": 10,
+   "title": "Every cheat was refused or noticed",
+   "ok": true,
+   "tried": 8
+  }
+ ],
+ "visits": [
+  {
+   "client": 1,
+   "state": "up to date",
+   "offers": [
+    "32473.10.2.1.13"
+   ],
+   "received": 4248,
+   "accepted": true,
+   "form": "landmark",
+   "certificate": 1782,
+   "serial": "0x1000000000a96"
+  },
+  {
+   "client": 2,
+   "state": "never updated",
+   "offers": [
+    "32473.10"
+   ],
+   "received": 11465,
+   "accepted": true,
+   "form": "standalone",
+   "certificate": 8999,
+   "serial": "0x1000000000a96"
+  },
+  {
+   "client": 3,
+   "state": "an old landmark",
+   "offers": [
+    "32473.10.2.1.7"
+   ],
+   "received": 11465,
+   "accepted": true,
+   "form": "standalone",
+   "certificate": 8999,
+   "serial": "0x1000000000a96"
+  },
+  {
+   "client": 3,
+   "state": "after an update",
+   "offers": [
+    "32473.10.2.1.16"
+   ],
+   "received": 4248,
+   "accepted": true,
+   "form": "landmark",
+   "certificate": 1782,
+   "serial": "0x1000000000a96"
+  }
+ ],
+ "reach": {
+  "client-1 to the authority": false,
+  "client-1 to a co-signer": false,
+  "client-1 to the publisher's other side": false,
+  "client-1 to the publisher": true,
+  "client-1 to the web server": true
+ },
+ "cheats": [
+  {
+   "trick": "one byte of the proof changed, small form",
+   "client": 1,
+   "offers": [
+    "32473.10.2.1.13"
+   ],
+   "received": 4248,
+   "accepted": false,
+   "reason": "the proof doesn't lead to the landmark's hash"
+  },
+  {
+   "trick": "one byte of the proof changed, large form",
+   "client": 2,
+   "offers": [
+    "32473.10"
+   ],
+   "received": 11465,
+   "accepted": false,
+   "reason": "the authority hasn't signed this tree"
+  },
+  {
+   "trick": "the shop's certificate without the shop's key",
+   "client": 1,
+   "offers": [
+    "32473.10.2.1.13"
+   ],
+   "received": 4248,
+   "accepted": false,
+   "reason": "the server doesn't hold the certificate's key"
+  },
+  {
+   "trick": "a made-up certificate",
+   "client": 1,
+   "offers": [
+    "32473.10.2.1.13"
+   ],
+   "received": 11369,
+   "accepted": false,
+   "reason": "the authority hasn't signed this tree"
+  },
+  {
+   "trick": "the small form for a client without landmarks",
+   "client": 2,
+   "offers": [
+    "32473.10"
+   ],
+   "received": 4248,
+   "accepted": false,
+   "reason": "the authority hasn't signed this tree"
+  },
+  {
+   "trick": "a publisher that changes one landmark",
+   "client": 2,
+   "accepted": false,
+   "reason": "a landmark isn't part of the co-signed tree"
+  },
+  {
+   "trick": "the authority issues for a name that isn't on the list",
+   "accepted": false,
+   "reason": "the monitor reported bank.test",
+   "noticed_after_seconds": 0.57
+  },
+  {
+   "trick": "the authority changes entry 5 of its log",
+   "accepted": false,
+   "reason": "the tree of 5732 doesn't contain the tree of 5692 that was signed before",
+   "co_signers_that_refused": 2
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "P03",
+  "slug": "pqc-merkle-tree-ca",
+  "title": "A small certificate authority built on Merkle Tree Certificates",
+  "tagline": "A working authority, log, co-signers, monitor and client for certificates that carry one proof instead of signatures",
+  "question": "How many bytes does a web server save when its certificate carries one Merkle proof instead of signatures, and does a client still refuse every forgery?",
+  "answer": "The small certificate needs 4,372 bytes of keys, signatures and proof in each connection, against 14,724 for an ordinary chain signed with ML-DSA-44. The client, the co-signers and the monitor refused or noticed 31 of 31 attacks. If clients update daily, 90 of 100 visits can use the small form; the others need a larger one.",
+  "headline": [
+    {
+      "value": "4,372",
+      "label": "bytes in one connection, against 14,724"
+    },
+    {
+      "value": "31 of 31",
+      "label": "attacks refused or noticed"
+    },
+    {
+      "value": "90%",
+      "label": "of visits can use the small form with daily updates"
+    }
+  ],
+  "steps": [
+    "A web server asks the authority for a certificate and proves that it holds the key",
+    "The authority adds one entry to an append-only log, which is a Merkle tree, and signs the top hash",
+    "A monitor rebuilds the log and looks for names that shouldn't be there",
+    "Two co-signers check that nothing old changed, then sign the same hash",
+    "Clients fetch and check co-signed hashes, called landmarks, ahead of time",
+    "The authority issues a small certificate with an inclusion proof in place of signatures",
+    "The client recomputes the hash from the proof and compares it with its landmark"
+  ],
+  "stack": [
+    "Python 3.13",
+    "cryptography 51",
+    "OpenSSL 4.1",
+    "pytest",
+    "Docker"
+  ],
+  "algorithms": [
+    "ML-DSA-44",
+    "SHA-256",
+    "Merkle trees"
+  ],
+  "standards": [
+    "draft-ietf-plants-merkle-tree-certs-09",
+    "RFC 9162",
+    "RFC 9881",
+    "RFC 5280",
+    "FIPS 204"
+  ],
+  "limits": [
+    "It follows revision 09 of an IETF draft, which can still change.",
+    "It uses its own simple handshake in place of TLS, and its own messages between the parts.",
+    "The small form works only for clients that fetched a recent landmark beforehand.",
+    "It is a model for learning. Don't use it to protect real websites."
+  ],
+  "tests": {
+    "passed": 160,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python run.py tests",
+    "date": "2026-12-26"
+  }
+}

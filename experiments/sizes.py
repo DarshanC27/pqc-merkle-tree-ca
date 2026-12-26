@@ -21,6 +21,7 @@ from tests.world import DAY, HOUR, NOW, World
 
 HASH = merkle.SIZE
 MIB = 1 << 20
+LARGEST_AUTHORITY = 5_400_000  # certificates an hour, the estimate in Section 6.5 of the draft for one large authority of today
 
 
 def ordinary():
@@ -164,7 +165,7 @@ def main(quick=False):
     sizes = [1000, 10_000, 65_536] if quick else [1000, 10_000, 65_536, 100_000, 1_000_000, MIB]
     tree, template, info, key, seconds, entry = big_tree(max(sizes))
     rows = [measure(tree, template, info, key, n, 50 if quick else 400, signers) for n in sizes]
-    rows += [calculated(n, rows[0]) for n in ([MIB] if quick else []) + [4 * MIB, 16 * MIB]]
+    rows += [calculated(n, rows[0]) for n in ([MIB] if quick else []) + [4 * MIB, LARGEST_AUTHORITY, 16 * MIB]]
     common = ordinary_parts()
     return {"quick": quick, "ordinary": common, "trees": rows, "landmark_shapes": landmark_shapes(), "landmark_update": landmark_update(),
             "log_entry_bytes": entry, "ordinary_certificate_bytes": common["certificates"][0],

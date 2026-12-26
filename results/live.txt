@@ -1,0 +1,460 @@
+   0.00  ca          no co-signature  size=1010  reason="<urlopen error [Errno 113] No route to host>"
+   0.00  ca          no co-signature  size=1010  reason="<urlopen error [Errno 113] No route to host>"
+   6.18  ca          no co-signature  size=1020  reason="<urlopen error [Errno 113] No route to host>"
+   6.18  ca          no co-signature  size=1020  reason="<urlopen error [Errno 113] No route to host>"
+   8.54  ca          no co-signature  size=1030  reason="<urlopen error [Errno 111] Connection refused>"
+   8.54  ca          no co-signature  size=1030  reason="<urlopen error [Errno 111] Connection refused>"
+   8.58  cosigner-a  signed  size=1040  subtrees=[[0, 1024], [1024, 1040]]  after=0
+   8.59  ca          no co-signature  size=1040  reason="<urlopen error [Errno 111] Connection refused>"
+   9.58  cosigner-a  signed  size=1080  subtrees=[[0, 1024], [1024, 1080]]  after=1040
+   9.59  ca          no co-signature  size=1080  reason="<urlopen error [Errno 111] Connection refused>"
+  10.59  cosigner-a  signed  size=1120  subtrees=[[0, 1024], [1024, 1120]]  after=1080
+  10.61  cosigner-b  signed  size=1120  subtrees=[[0, 1024], [1024, 1120]]  after=0
+  10.62  ca          checkpoint  size=1120  root="b66f324fe1663cba71abe061529aaa081a6b8c34bc8c39508555d63fd9d86748"  signed_by=["32473.10", "32473.21", "32473.22"]
+  11.59  cosigner-a  signed  size=1160  subtrees=[[1120, 1152], [1152, 1160]]  after=1120
+  11.63  cosigner-b  signed  size=1160  subtrees=[[1120, 1152], [1152, 1160]]  after=1120
+  11.63  ca          checkpoint  size=1160  root="e53f3cb151283b2c7bb35f9d711521fb73f0b054c1666a0cc3fdc4323ef1918d"  signed_by=["32473.10", "32473.21", "32473.22"]
+  12.59  cosigner-a  signed  size=1200  subtrees=[[1152, 1184], [1184, 1200]]  after=1160
+  12.61  cosigner-b  signed  size=1200  subtrees=[[1152, 1184], [1184, 1200]]  after=1160
+  12.62  ca          checkpoint  size=1200  root="5629ef22c9df9418612083bb35c6941976b0808c3b0fa9a261e409bceaf916ba"  signed_by=["32473.10", "32473.21", "32473.22"]
+  13.60  cosigner-a  signed  size=1240  subtrees=[[1200, 1216], [1216, 1240]]  after=1200
+  13.62  cosigner-b  signed  size=1240  subtrees=[[1200, 1216], [1216, 1240]]  after=1200
+  13.62  ca          checkpoint  size=1240  root="e880d371e0f94cf5f896c80911502ccb488925e2afe293be720c63d66faf66f4"  signed_by=["32473.10", "32473.21", "32473.22"]
+  14.21  ca          landmark  number=1  size=1240
+  14.62  cosigner-a  signed  size=1280  subtrees=[[1240, 1248], [1248, 1280]]  after=1240
+  14.65  cosigner-b  signed  size=1280  subtrees=[[1240, 1248], [1248, 1280]]  after=1240
+  14.66  ca          checkpoint  size=1280  root="9f54a78e0a1d629eb518949805c05d0bd6eda946096c3cf6a215977b447687bb"  signed_by=["32473.10", "32473.21", "32473.22"]
+  15.63  cosigner-a  signed  size=1320  subtrees=[[1280, 1312], [1312, 1320]]  after=1280
+  15.66  cosigner-b  signed  size=1320  subtrees=[[1280, 1312], [1312, 1320]]  after=1280
+  15.67  ca          checkpoint  size=1320  root="c5568a1751a21034c33f8ff05b4c751b19648801110f549aeef06fa128459b40"  signed_by=["32473.10", "32473.21", "32473.22"]
+  16.61  cosigner-a  signed  size=1360  subtrees=[[1312, 1344], [1344, 1360]]  after=1320
+  16.67  cosigner-b  signed  size=1360  subtrees=[[1312, 1344], [1344, 1360]]  after=1320
+  16.68  ca          checkpoint  size=1360  root="a5129ce035a1559c5a63a5d1173ad0d88312c6b9065671a1898258d7ec4c60c5"  signed_by=["32473.10", "32473.21", "32473.22"]
+  17.62  cosigner-a  signed  size=1400  subtrees=[[1360, 1376], [1376, 1400]]  after=1360
+  17.65  cosigner-b  signed  size=1400  subtrees=[[1360, 1376], [1376, 1400]]  after=1360
+  17.66  ca          checkpoint  size=1400  root="3424a231cc20be9c85b75fd201cf53f02e904657578efb106cf59fdb0f6d3eed"  signed_by=["32473.10", "32473.21", "32473.22"]
+  18.21  ca          landmark  number=2  size=1400
+  18.63  cosigner-a  signed  size=1440  subtrees=[[1400, 1408], [1408, 1440]]  after=1400
+  18.66  cosigner-b  signed  size=1440  subtrees=[[1400, 1408], [1408, 1440]]  after=1400
+  18.66  ca          checkpoint  size=1440  root="a702058c92329f70d7083efdc14371409f155a3c53483bf6f140237adf987129"  signed_by=["32473.10", "32473.21", "32473.22"]
+  19.61  cosigner-a  signed  size=1480  subtrees=[[1440, 1472], [1472, 1480]]  after=1440
+  19.63  cosigner-b  signed  size=1480  subtrees=[[1440, 1472], [1472, 1480]]  after=1440
+  19.63  ca          checkpoint  size=1480  root="ec8246d78c284a1f54ed7f7fb2a3f23fe4440fa32f4cc1e719e53c68c7f6d0cf"  signed_by=["32473.10", "32473.21", "32473.22"]
+  20.65  cosigner-a  signed  size=1520  subtrees=[[1472, 1504], [1504, 1520]]  after=1480
+  20.68  cosigner-b  signed  size=1520  subtrees=[[1472, 1504], [1504, 1520]]  after=1480
+  20.68  ca          checkpoint  size=1520  root="f8cf63edbd9970d60e707a950afc1d2df0a4fcc6cc6e4ddc60b32fe3dc3caea1"  signed_by=["32473.10", "32473.21", "32473.22"]
+  21.61  cosigner-a  signed  size=1560  subtrees=[[1520, 1536], [1536, 1560]]  after=1520
+  21.63  cosigner-b  signed  size=1560  subtrees=[[1520, 1536], [1536, 1560]]  after=1520
+  21.64  ca          checkpoint  size=1560  root="014a261d93ab68c9da198da329cc88a2d894e21bafd07ccc04c44e29f9019e0b"  signed_by=["32473.10", "32473.21", "32473.22"]
+  22.21  ca          landmark  number=3  size=1560
+  22.62  cosigner-a  signed  size=1600  subtrees=[[1560, 1568], [1568, 1600]]  after=1560
+  22.65  cosigner-b  signed  size=1600  subtrees=[[1560, 1568], [1568, 1600]]  after=1560
+  22.66  ca          checkpoint  size=1600  root="b1d8383f54d8eff53cc48f0e265bffd9e2e2204c9b8e0088fab605890ff78608"  signed_by=["32473.10", "32473.21", "32473.22"]
+  23.23  publisher   landmark ready for clients  number=3
+  23.67  cosigner-a  signed  size=1640  subtrees=[[1600, 1632], [1632, 1640]]  after=1600
+  23.80  cosigner-b  signed  size=1640  subtrees=[[1600, 1632], [1632, 1640]]  after=1600
+  23.81  ca          checkpoint  size=1640  root="d212632f103ff3d5baa02e7bfc713b2e7fc247b3371b93397d6237c3b88222b0"  signed_by=["32473.10", "32473.21", "32473.22"]
+  24.69  cosigner-a  signed  size=1680  subtrees=[[1632, 1664], [1664, 1680]]  after=1640
+  24.72  cosigner-b  signed  size=1680  subtrees=[[1632, 1664], [1664, 1680]]  after=1640
+  24.73  ca          checkpoint  size=1680  root="af42184794c8a2228bd0b8028ca50758b863c1c19086e14c237e74bb77adaf64"  signed_by=["32473.10", "32473.21", "32473.22"]
+  25.70  cosigner-a  signed  size=1720  subtrees=[[1680, 1696], [1696, 1720]]  after=1680
+  25.72  cosigner-b  signed  size=1720  subtrees=[[1680, 1696], [1696, 1720]]  after=1680
+  25.73  ca          checkpoint  size=1720  root="8873345ade41063eb8555b08b130061f3fbf5001861c2ade7f5442cb7f23a04d"  signed_by=["32473.10", "32473.21", "32473.22"]
+  26.21  ca          landmark  number=4  size=1720
+  26.62  cosigner-a  signed  size=1760  subtrees=[[1720, 1728], [1728, 1760]]  after=1720
+  26.66  cosigner-b  signed  size=1760  subtrees=[[1720, 1728], [1728, 1760]]  after=1720
+  26.67  ca          checkpoint  size=1760  root="a0979f7402890a3c123a5204670daf982932a5fbc294def42d0698ce35b3d28d"  signed_by=["32473.10", "32473.21", "32473.22"]
+  26.83  publisher   landmark ready for clients  number=4
+  27.63  cosigner-a  signed  size=1800  subtrees=[[1760, 1792], [1792, 1800]]  after=1760
+  27.66  cosigner-b  signed  size=1800  subtrees=[[1760, 1792], [1792, 1800]]  after=1760
+  27.66  ca          checkpoint  size=1800  root="bc3ac8a681d6627a77e8e78881bc9e82f9fc1bf14e17266efa6cad9436fedf09"  signed_by=["32473.10", "32473.21", "32473.22"]
+  28.67  cosigner-a  signed  size=1840  subtrees=[[1792, 1824], [1824, 1840]]  after=1800
+  28.70  cosigner-b  signed  size=1840  subtrees=[[1792, 1824], [1824, 1840]]  after=1800
+  28.71  ca          checkpoint  size=1840  root="2579f3268b600815e1c85ec03249339daa713786971e14b6bf152d1c10f8d53f"  signed_by=["32473.10", "32473.21", "32473.22"]
+  29.64  cosigner-a  signed  size=1880  subtrees=[[1840, 1856], [1856, 1880]]  after=1840
+  29.68  cosigner-b  signed  size=1880  subtrees=[[1840, 1856], [1856, 1880]]  after=1840
+  29.68  ca          checkpoint  size=1880  root="59ec32b80ef41db7bb5e8f04c7b6fa0f520792ca8cb34fd21c5d4e656a0b9755"  signed_by=["32473.10", "32473.21", "32473.22"]
+  30.21  ca          landmark  number=5  size=1880
+  30.63  cosigner-a  signed  size=1920  subtrees=[[1880, 1888], [1888, 1920]]  after=1880
+  30.65  cosigner-b  signed  size=1920  subtrees=[[1880, 1888], [1888, 1920]]  after=1880
+  30.66  ca          checkpoint  size=1920  root="f1814032ddd551f1cc1a09f9380fd0ab4dce5dedab3cb14532e42a17fc5c0d78"  signed_by=["32473.10", "32473.21", "32473.22"]
+  30.86  publisher   landmark ready for clients  number=5
+  31.63  cosigner-a  signed  size=1960  subtrees=[[1920, 1952], [1952, 1960]]  after=1920
+  31.65  cosigner-b  signed  size=1960  subtrees=[[1920, 1952], [1952, 1960]]  after=1920
+  31.65  ca          checkpoint  size=1960  root="4b71f6eb14d9fb220ee0f49c9ae1c720f6541802532b58a9402045e6fdbf687a"  signed_by=["32473.10", "32473.21", "32473.22"]
+  32.63  cosigner-a  signed  size=2000  subtrees=[[1952, 1984], [1984, 2000]]  after=1960
+  32.66  cosigner-b  signed  size=2000  subtrees=[[1952, 1984], [1984, 2000]]  after=1960
+  32.66  ca          checkpoint  size=2000  root="2e0ff91a46e7499336d76808ef02bdf7da0c3a9686c6024b952ca1c529412189"  signed_by=["32473.10", "32473.21", "32473.22"]
+  33.63  cosigner-a  signed  size=2040  subtrees=[[2000, 2016], [2016, 2040]]  after=2000
+  33.65  cosigner-b  signed  size=2040  subtrees=[[2000, 2016], [2016, 2040]]  after=2000
+  33.66  ca          checkpoint  size=2040  root="9c1d7384d041d83ad36df7caf9e01b3cd483fa5e4806f18b8485a3f7a909684f"  signed_by=["32473.10", "32473.21", "32473.22"]
+  34.21  ca          landmark  number=6  size=2040
+  34.63  cosigner-a  signed  size=2080  subtrees=[[2040, 2048], [2048, 2080]]  after=2040
+  34.65  cosigner-b  signed  size=2080  subtrees=[[2040, 2048], [2048, 2080]]  after=2040
+  34.66  ca          checkpoint  size=2080  root="1846e050faa5fd3d48d46c85bf20f8034244f3673a74036e450a18f9bca4f225"  signed_by=["32473.10", "32473.21", "32473.22"]
+  34.86  publisher   landmark ready for clients  number=6
+  35.64  cosigner-a  signed  size=2120  subtrees=[[2080, 2112], [2112, 2120]]  after=2080
+  35.67  cosigner-b  signed  size=2120  subtrees=[[2080, 2112], [2112, 2120]]  after=2080
+  35.67  ca          checkpoint  size=2120  root="b7bb9d9bc2bef70ab8978938e0d100162ff575b45c597c3b9b33136583d75543"  signed_by=["32473.10", "32473.21", "32473.22"]
+  36.65  cosigner-a  signed  size=2160  subtrees=[[2112, 2144], [2144, 2160]]  after=2120
+  36.69  cosigner-b  signed  size=2160  subtrees=[[2112, 2144], [2144, 2160]]  after=2120
+  36.69  ca          checkpoint  size=2160  root="e66fbe4abf01bb77ad081c63fbd99b5c2a9e11b478f056e1ce50e94452e1233d"  signed_by=["32473.10", "32473.21", "32473.22"]
+  37.63  cosigner-a  signed  size=2200  subtrees=[[2160, 2176], [2176, 2200]]  after=2160
+  37.66  cosigner-b  signed  size=2200  subtrees=[[2160, 2176], [2176, 2200]]  after=2160
+  37.66  ca          checkpoint  size=2200  root="422d4707ddb68148c38b8481a234820f99a4af52482a8dd78f0e40210cb36f11"  signed_by=["32473.10", "32473.21", "32473.22"]
+  38.21  ca          landmark  number=7  size=2200
+  38.63  cosigner-a  signed  size=2240  subtrees=[[2200, 2208], [2208, 2240]]  after=2200
+  38.65  cosigner-b  signed  size=2240  subtrees=[[2200, 2208], [2208, 2240]]  after=2200
+  38.66  ca          checkpoint  size=2240  root="02ebdb49333de4f40bc81586b1745816bc1895703d38df242ca7a492f777600a"  signed_by=["32473.10", "32473.21", "32473.22"]
+  38.87  publisher   landmark ready for clients  number=7
+  39.63  cosigner-a  signed  size=2280  subtrees=[[2240, 2272], [2272, 2280]]  after=2240
+  39.67  cosigner-b  signed  size=2280  subtrees=[[2240, 2272], [2272, 2280]]  after=2240
+  39.68  ca          checkpoint  size=2280  root="35d3a5bd7765d51f56622b95d3a665408fbd3f3f4b25c6da0668fa66ebdac14e"  signed_by=["32473.10", "32473.21", "32473.22"]
+  40.63  cosigner-a  signed  size=2320  subtrees=[[2272, 2304], [2304, 2320]]  after=2280
+  40.65  cosigner-b  signed  size=2320  subtrees=[[2272, 2304], [2304, 2320]]  after=2280
+  40.65  ca          checkpoint  size=2320  root="b20e7f250ce6601ed23cd64a9283aec5a157f43a3cad6083ab4e3430c12e1c3d"  signed_by=["32473.10", "32473.21", "32473.22"]
+  41.64  cosigner-a  signed  size=2360  subtrees=[[2320, 2336], [2336, 2360]]  after=2320
+  41.66  cosigner-b  signed  size=2360  subtrees=[[2320, 2336], [2336, 2360]]  after=2320
+  41.66  ca          checkpoint  size=2360  root="ace236d24854d87290848be1469bdf00d558989ce7b4ed7546c11da4c0e38bd4"  signed_by=["32473.10", "32473.21", "32473.22"]
+  42.21  ca          landmark  number=8  size=2360
+  42.70  cosigner-a  signed  size=2400  subtrees=[[2360, 2368], [2368, 2400]]  after=2360
+  42.74  cosigner-b  signed  size=2400  subtrees=[[2360, 2368], [2368, 2400]]  after=2360
+  42.74  ca          checkpoint  size=2400  root="a50139bfb9efe71df9497cf70299200648082b72ff683b208d3ea8d72e28e14d"  signed_by=["32473.10", "32473.21", "32473.22"]
+  42.91  publisher   landmark ready for clients  number=8
+  43.65  cosigner-a  signed  size=2440  subtrees=[[2400, 2432], [2432, 2440]]  after=2400
+  43.69  cosigner-b  signed  size=2440  subtrees=[[2400, 2432], [2432, 2440]]  after=2400
+  43.69  ca          checkpoint  size=2440  root="c2b1a22f8d8ebc774448072f8611b0d54708d2ab2ee6bdb645f3589d517dc9fb"  signed_by=["32473.10", "32473.21", "32473.22"]
+  44.65  cosigner-a  signed  size=2470  subtrees=[[2432, 2464], [2464, 2470]]  after=2440
+  44.69  cosigner-b  signed  size=2470  subtrees=[[2432, 2464], [2464, 2470]]  after=2440
+  44.69  ca          checkpoint  size=2470  root="7904f15ca3511fc3c4147cee4bee4bd51b59e73fb3015b21b90d6cf4edb21919"  signed_by=["32473.10", "32473.21", "32473.22"]
+  45.68  cosigner-a  signed  size=2520  subtrees=[[2464, 2496], [2496, 2520]]  after=2470
+  45.72  cosigner-b  signed  size=2520  subtrees=[[2464, 2496], [2496, 2520]]  after=2470
+  45.72  ca          checkpoint  size=2520  root="310a745ead6bdb3d71ecfafead41b78bd097b13f4eba146dc30cd7fa49b1d10b"  signed_by=["32473.10", "32473.21", "32473.22"]
+  46.22  ca          landmark  number=9  size=2520
+  46.66  cosigner-a  signed  size=2560  subtrees=[[2520, 2528], [2528, 2560]]  after=2520
+  46.68  cosigner-b  signed  size=2560  subtrees=[[2520, 2528], [2528, 2560]]  after=2520
+  46.69  ca          checkpoint  size=2560  root="cf1e45af3dd815b0c1c9042bee5d09796284b50eda6bd5be0c2b9eb3257bd4b5"  signed_by=["32473.10", "32473.21", "32473.22"]
+  46.90  publisher   landmark ready for clients  number=9
+  47.66  cosigner-a  signed  size=2600  subtrees=[[2560, 2592], [2592, 2600]]  after=2560
+  47.67  cosigner-b  signed  size=2600  subtrees=[[2560, 2592], [2592, 2600]]  after=2560
+  47.68  ca          checkpoint  size=2600  root="e7298b7dec9b5d6efb833ddbc2b8c4018f9c2b4539cb5099bc21592c414856ed"  signed_by=["32473.10", "32473.21", "32473.22"]
+  48.67  cosigner-a  signed  size=2640  subtrees=[[2592, 2624], [2624, 2640]]  after=2600
+  48.70  cosigner-b  signed  size=2640  subtrees=[[2592, 2624], [2624, 2640]]  after=2600
+  48.70  ca          checkpoint  size=2640  root="614cbe51315c9d84053390ce600f6f9a31c3132c394ad6e9efc3af0ff6adab9d"  signed_by=["32473.10", "32473.21", "32473.22"]
+  49.75  cosigner-a  signed  size=2670  subtrees=[[2640, 2656], [2656, 2670]]  after=2640
+  49.78  cosigner-b  signed  size=2670  subtrees=[[2640, 2656], [2656, 2670]]  after=2640
+  49.78  ca          checkpoint  size=2670  root="e6ba222e33e089345f64b6c609fa630f60f778837702aa1c824c734ac3d4069c"  signed_by=["32473.10", "32473.21", "32473.22"]
+  50.27  ca          landmark  number=10  size=2670
+  50.45  ca          issued  name="shop.test"  index=2710
+  50.45  web         asked for a certificate  name="shop.test"  index=2710
+  50.73  cosigner-a  signed  size=2721  subtrees=[[2656, 2688], [2688, 2721]]  after=2670
+  50.76  cosigner-b  signed  size=2721  subtrees=[[2656, 2688], [2688, 2721]]  after=2670
+  50.76  ca          checkpoint  size=2721  root="64cbf500ff591bb59be90a692d5b2e400f008ef4818b12a21fa13bbc136db0ab"  signed_by=["32473.10", "32473.21", "32473.22"]
+  50.90  publisher   landmark ready for clients  number=10
+  51.46  web         certificates  standalone=8999  landmark=null
+  51.75  cosigner-a  signed  size=2761  subtrees=[[2720, 2752], [2752, 2761]]  after=2721
+  51.79  cosigner-b  signed  size=2761  subtrees=[[2720, 2752], [2752, 2761]]  after=2721
+  51.80  ca          checkpoint  size=2761  root="5c2bbc7d34137266550f78b724e589ac8478f817444ec8db5b4b352c92d5615e"  signed_by=["32473.10", "32473.21", "32473.22"]
+  52.74  cosigner-a  signed  size=2801  subtrees=[[2752, 2784], [2784, 2801]]  after=2761
+  52.76  cosigner-b  signed  size=2801  subtrees=[[2752, 2784], [2784, 2801]]  after=2761
+  52.76  ca          checkpoint  size=2801  root="1a4d30e38300b13bd267a093eae9c7409f87de6ceabd8492335c5a249aeebb00"  signed_by=["32473.10", "32473.21", "32473.22"]
+  53.78  cosigner-a  signed  size=2841  subtrees=[[2800, 2816], [2816, 2841]]  after=2801
+  53.81  cosigner-b  signed  size=2841  subtrees=[[2800, 2816], [2816, 2841]]  after=2801
+  53.81  ca          checkpoint  size=2841  root="1bf97c3655010ae4dd7148dc0f4b3b6b8bf77f1ced87db09959eb4b74f1b2841"  signed_by=["32473.10", "32473.21", "32473.22"]
+  54.28  ca          landmark  number=11  size=2841
+  54.48  web         certificates  standalone=8999  landmark={"number": 11, "bytes": 1782}
+  54.75  cosigner-a  signed  size=2881  subtrees=[[2816, 2880], [2880, 2881]]  after=2841
+  54.84  cosigner-b  signed  size=2881  subtrees=[[2816, 2880], [2880, 2881]]  after=2841
+  54.90  ca          checkpoint  size=2881  root="a4ac4e1f1ea238471c26b2c4774715c1e04353ac5163338deb538e0900a00ca3"  signed_by=["32473.10", "32473.21", "32473.22"]
+  54.93  publisher   landmark ready for clients  number=11
+  55.75  cosigner-a  signed  size=2921  subtrees=[[2880, 2912], [2912, 2921]]  after=2881
+  55.78  cosigner-b  signed  size=2921  subtrees=[[2880, 2912], [2912, 2921]]  after=2881
+  55.79  ca          checkpoint  size=2921  root="bcf9fd124acf622686cab17a07f06a1d8293764e0b8435388540452cb7939724"  signed_by=["32473.10", "32473.21", "32473.22"]
+  56.76  cosigner-a  signed  size=2961  subtrees=[[2912, 2944], [2944, 2961]]  after=2921
+  56.80  cosigner-b  signed  size=2961  subtrees=[[2912, 2944], [2944, 2961]]  after=2921
+  56.80  ca          checkpoint  size=2961  root="9c01357509dbb1d5eea6e5e12a746707357538615512172397e2a28dcc183c08"  signed_by=["32473.10", "32473.21", "32473.22"]
+  57.74  cosigner-a  signed  size=3001  subtrees=[[2960, 2976], [2976, 3001]]  after=2961
+  57.78  cosigner-b  signed  size=3001  subtrees=[[2960, 2976], [2976, 3001]]  after=2961
+  57.79  ca          checkpoint  size=3001  root="b92705e97bd3684d6ab0860d101a6541cbd5ecaa449e20f2784df0fba06f3035"  signed_by=["32473.10", "32473.21", "32473.22"]
+  58.28  ca          landmark  number=12  size=3001
+  58.75  cosigner-a  signed  size=3041  subtrees=[[3000, 3008], [3008, 3041]]  after=3001
+  58.78  cosigner-b  signed  size=3041  subtrees=[[3000, 3008], [3008, 3041]]  after=3001
+  58.78  ca          checkpoint  size=3041  root="45b6c836b5eaf37bc4c44533ad252d69479d648a52797cc18b9d951d6ee94b41"  signed_by=["32473.10", "32473.21", "32473.22"]
+  58.93  publisher   landmark ready for clients  number=12
+  59.74  cosigner-a  signed  size=3081  subtrees=[[3040, 3072], [3072, 3081]]  after=3041
+  59.77  cosigner-b  signed  size=3081  subtrees=[[3040, 3072], [3072, 3081]]  after=3041
+  59.77  ca          checkpoint  size=3081  root="6235a1696b909fd45bd024b63c9d15116915259177d94456172e76f518ec98f3"  signed_by=["32473.10", "32473.21", "32473.22"]
+  60.75  cosigner-a  signed  size=3121  subtrees=[[3072, 3104], [3104, 3121]]  after=3081
+  60.76  cosigner-b  signed  size=3121  subtrees=[[3072, 3104], [3104, 3121]]  after=3081
+  60.77  ca          checkpoint  size=3121  root="a43e476416c8db22f33b7315b7694d4f2b27cc75f46f7e462b770db0b4bfd544"  signed_by=["32473.10", "32473.21", "32473.22"]
+  61.75  cosigner-a  signed  size=3161  subtrees=[[3120, 3136], [3136, 3161]]  after=3121
+  61.81  cosigner-b  signed  size=3161  subtrees=[[3120, 3136], [3136, 3161]]  after=3121
+  61.81  ca          checkpoint  size=3161  root="5c233e260ed8421a22ad1610e0e515c130abf0457506ba68d0fd0b053f32f444"  signed_by=["32473.10", "32473.21", "32473.22"]
+  62.28  ca          landmark  number=13  size=3161
+  62.76  cosigner-a  signed  size=3201  subtrees=[[3136, 3200], [3200, 3201]]  after=3161
+  62.78  cosigner-b  signed  size=3201  subtrees=[[3136, 3200], [3200, 3201]]  after=3161
+  62.79  ca          checkpoint  size=3201  root="2801f18ec33f0eb113e5bd449aa93ccf5396d56141c3de119a17772fb7fe9a7d"  signed_by=["32473.10", "32473.21", "32473.22"]
+  62.92  publisher   landmark ready for clients  number=13
+  63.77  cosigner-a  signed  size=3241  subtrees=[[3200, 3232], [3232, 3241]]  after=3201
+  63.80  cosigner-b  signed  size=3241  subtrees=[[3200, 3232], [3232, 3241]]  after=3201
+  63.80  ca          checkpoint  size=3241  root="73fae9a03b4cfea92910401561bd973680370e9bad164dbe5bd9254f66923c14"  signed_by=["32473.10", "32473.21", "32473.22"]
+  64.76  cosigner-a  signed  size=3271  subtrees=[[3232, 3264], [3264, 3271]]  after=3241
+  64.80  cosigner-b  signed  size=3271  subtrees=[[3232, 3264], [3264, 3271]]  after=3241
+  64.80  ca          checkpoint  size=3271  root="be6cb02cc4cf2e777ad4135a05068ac37c234aadb4a2a51d0bd8f41404d9c699"  signed_by=["32473.10", "32473.21", "32473.22"]
+  65.77  cosigner-a  signed  size=3311  subtrees=[[3264, 3296], [3296, 3311]]  after=3271
+  65.79  cosigner-b  signed  size=3311  subtrees=[[3264, 3296], [3296, 3311]]  after=3271
+  65.79  ca          checkpoint  size=3311  root="817b2e4b7973d80772966a9b2615febd13366a9dc0cc75740b41ddad92323846"  signed_by=["32473.10", "32473.21", "32473.22"]
+  66.28  ca          landmark  number=14  size=3311
+  66.65  web         answered a client  client="10.77.3.201"  offers=["32473.10.2.1.13"]  certificate=1782  sent=4248
+  66.76  cosigner-a  signed  size=3351  subtrees=[[3296, 3328], [3328, 3351]]  after=3311
+  66.78  cosigner-b  signed  size=3351  subtrees=[[3296, 3328], [3328, 3351]]  after=3311
+  66.78  ca          checkpoint  size=3351  root="3b07e6c7cacdf71e978666d6840509be815b8f2892dc0902d12601842fc57ba5"  signed_by=["32473.10", "32473.21", "32473.22"]
+  66.94  publisher   landmark ready for clients  number=14
+  67.77  cosigner-a  signed  size=3391  subtrees=[[3344, 3360], [3360, 3391]]  after=3351
+  67.79  cosigner-b  signed  size=3391  subtrees=[[3344, 3360], [3360, 3391]]  after=3351
+  67.79  ca          checkpoint  size=3391  root="782d767c2261542f62178d6c25874deeacf3e26906defa3f8ec0fd92bdb67eb6"  signed_by=["32473.10", "32473.21", "32473.22"]
+  68.76  cosigner-a  signed  size=3431  subtrees=[[3391, 3392], [3392, 3431]]  after=3391
+  68.79  cosigner-b  signed  size=3431  subtrees=[[3391, 3392], [3392, 3431]]  after=3391
+  68.80  ca          checkpoint  size=3431  root="ca480dc2df0bc1dd009531bc10f1869fde419df2a4d97a19958378bc402a00d2"  signed_by=["32473.10", "32473.21", "32473.22"]
+  69.82  cosigner-a  signed  size=3471  subtrees=[[3424, 3456], [3456, 3471]]  after=3431
+  69.85  cosigner-b  signed  size=3471  subtrees=[[3424, 3456], [3456, 3471]]  after=3431
+  69.85  ca          checkpoint  size=3471  root="63c36edd207a69b1bf0c6b8b3077e807c04c30d4a8582eba9b2e99b4aeb66528"  signed_by=["32473.10", "32473.21", "32473.22"]
+  70.28  ca          landmark  number=15  size=3471
+  70.73  web         answered a client  client="10.77.3.202"  offers=["32473.10"]  certificate=8999  sent=11465
+  70.78  cosigner-a  signed  size=3511  subtrees=[[3456, 3488], [3488, 3511]]  after=3471
+  70.81  cosigner-b  signed  size=3511  subtrees=[[3456, 3488], [3488, 3511]]  after=3471
+  70.82  ca          checkpoint  size=3511  root="7829583da6c6eff520b1390129e154ab1822a79c8e4fb375871a7b3868016df7"  signed_by=["32473.10", "32473.21", "32473.22"]
+  70.94  publisher   landmark ready for clients  number=15
+  71.78  cosigner-a  signed  size=3551  subtrees=[[3504, 3520], [3520, 3551]]  after=3511
+  71.80  cosigner-b  signed  size=3551  subtrees=[[3504, 3520], [3520, 3551]]  after=3511
+  71.80  ca          checkpoint  size=3551  root="40e63f4b3db9c746798d9340e1cc1f4cb8abead5cf851e5822a26180276724ed"  signed_by=["32473.10", "32473.21", "32473.22"]
+  72.79  cosigner-a  signed  size=3591  subtrees=[[3520, 3584], [3584, 3591]]  after=3551
+  72.81  cosigner-b  signed  size=3591  subtrees=[[3520, 3584], [3584, 3591]]  after=3551
+  72.81  ca          checkpoint  size=3591  root="2bf21aaf183c5435b81d104fd8b528b3d222321b514608175783c69f08cd666f"  signed_by=["32473.10", "32473.21", "32473.22"]
+  73.09  web         answered a client  client="10.77.3.203"  offers=["32473.10.2.1.7"]  certificate=8999  sent=11465
+  73.77  cosigner-a  signed  size=3631  subtrees=[[3584, 3616], [3616, 3631]]  after=3591
+  73.79  cosigner-b  signed  size=3631  subtrees=[[3584, 3616], [3616, 3631]]  after=3591
+  73.80  ca          checkpoint  size=3631  root="f48ae20e1b2169359b16c9a62b97d9e583ceb3488d430b6701362584ece7a179"  signed_by=["32473.10", "32473.21", "32473.22"]
+  74.28  ca          landmark  number=16  size=3631
+  74.79  cosigner-a  signed  size=3671  subtrees=[[3616, 3648], [3648, 3671]]  after=3631
+  74.81  cosigner-b  signed  size=3671  subtrees=[[3616, 3648], [3648, 3671]]  after=3631
+  74.81  ca          checkpoint  size=3671  root="9dca0056754df36a42c5ed475b5f36edbcf53158fea316b84564181cf065e7f9"  signed_by=["32473.10", "32473.21", "32473.22"]
+  74.95  publisher   landmark ready for clients  number=16
+  75.79  cosigner-a  signed  size=3711  subtrees=[[3664, 3680], [3680, 3711]]  after=3671
+  75.87  cosigner-b  signed  size=3711  subtrees=[[3664, 3680], [3680, 3711]]  after=3671
+  75.88  ca          checkpoint  size=3711  root="67805fb7661eff6bb2163c37321e164c8955e3f8bb52ae09bd4bc55a25d8a4b0"  signed_by=["32473.10", "32473.21", "32473.22"]
+  76.79  cosigner-a  signed  size=3751  subtrees=[[3711, 3712], [3712, 3751]]  after=3711
+  76.83  cosigner-b  signed  size=3751  subtrees=[[3711, 3712], [3712, 3751]]  after=3711
+  76.84  ca          checkpoint  size=3751  root="459566af941ceb67460bfaa21446d23f3be147ed561ebda4fb4765dd331a9344"  signed_by=["32473.10", "32473.21", "32473.22"]
+  77.79  cosigner-a  signed  size=3791  subtrees=[[3744, 3776], [3776, 3791]]  after=3751
+  77.82  cosigner-b  signed  size=3791  subtrees=[[3744, 3776], [3776, 3791]]  after=3751
+  77.82  ca          checkpoint  size=3791  root="5d5d7db1208fd4414172b1213bbd78e9211619b6214114caccdc33fb98ebf0eb"  signed_by=["32473.10", "32473.21", "32473.22"]
+  78.28  ca          landmark  number=17  size=3791
+  78.79  web         answered a client  client="10.77.3.203"  offers=["32473.10.2.1.16"]  certificate=1782  sent=4248
+  78.79  cosigner-a  signed  size=3831  subtrees=[[3776, 3808], [3808, 3831]]  after=3791
+  78.82  cosigner-b  signed  size=3831  subtrees=[[3776, 3808], [3808, 3831]]  after=3791
+  78.82  ca          checkpoint  size=3831  root="a2190c8289c899f1eb0fd3b9d8107a08628b222fdcb343e42da1610545f0f5ad"  signed_by=["32473.10", "32473.21", "32473.22"]
+  78.99  publisher   landmark ready for clients  number=17
+  79.81  cosigner-a  signed  size=3871  subtrees=[[3824, 3840], [3840, 3871]]  after=3831
+  79.84  cosigner-b  signed  size=3871  subtrees=[[3824, 3840], [3840, 3871]]  after=3831
+  79.85  ca          checkpoint  size=3871  root="ce131670a84a1dcbafdcb804895a9608d0b05ca90ec5419f0ad302bd5e124b09"  signed_by=["32473.10", "32473.21", "32473.22"]
+  80.80  cosigner-a  signed  size=3911  subtrees=[[3840, 3904], [3904, 3911]]  after=3871
+  80.89  cosigner-b  signed  size=3911  subtrees=[[3840, 3904], [3904, 3911]]  after=3871
+  80.90  ca          checkpoint  size=3911  root="74bc9208712ff8f3e3af2cb675a922273eaf61bffaf5ac6d965d24e36079a99b"  signed_by=["32473.10", "32473.21", "32473.22"]
+  81.81  cosigner-a  signed  size=3951  subtrees=[[3904, 3936], [3936, 3951]]  after=3911
+  81.92  cosigner-b  signed  size=3951  subtrees=[[3904, 3936], [3936, 3951]]  after=3911
+  81.92  ca          checkpoint  size=3951  root="010e8f574fd2571e10a4feb23f137380a3b66a4b924c0757a4bf4769d40d6738"  signed_by=["32473.10", "32473.21", "32473.22"]
+  82.28  ca          landmark  number=18  size=3951
+  82.82  cosigner-a  signed  size=3991  subtrees=[[3936, 3968], [3968, 3991]]  after=3951
+  82.84  cosigner-b  signed  size=3991  subtrees=[[3936, 3968], [3968, 3991]]  after=3951
+  82.85  ca          checkpoint  size=3991  root="0f53625923686c7fd4a0901c64538e25b1acf7dad42259fb3437a95880945b6a"  signed_by=["32473.10", "32473.21", "32473.22"]
+  82.97  publisher   landmark ready for clients  number=18
+  83.83  cosigner-a  signed  size=4031  subtrees=[[3984, 4000], [4000, 4031]]  after=3991
+  83.88  cosigner-b  signed  size=4031  subtrees=[[3984, 4000], [4000, 4031]]  after=3991
+  83.88  ca          checkpoint  size=4031  root="decf8e235a211d90610213248f5781ff4d3ac1c56269c67c714f12f5f13496c4"  signed_by=["32473.10", "32473.21", "32473.22"]
+  84.85  cosigner-a  signed  size=4071  subtrees=[[4031, 4032], [4032, 4071]]  after=4031
+  84.87  cosigner-b  signed  size=4071  subtrees=[[4031, 4032], [4032, 4071]]  after=4031
+  84.87  ca          checkpoint  size=4071  root="1df5240df2dc4ce9fd39ea2b40415674b1832eabae57ab089cfcb3739fab5b01"  signed_by=["32473.10", "32473.21", "32473.22"]
+  85.83  cosigner-a  signed  size=4111  subtrees=[[4064, 4096], [4096, 4111]]  after=4071
+  85.86  cosigner-b  signed  size=4111  subtrees=[[4064, 4096], [4096, 4111]]  after=4071
+  85.87  ca          checkpoint  size=4111  root="6158e73623ced761b528f8cbace640735251021bf3aab6efd30bb8640a0b430d"  signed_by=["32473.10", "32473.21", "32473.22"]
+  86.29  ca          landmark  number=19  size=4111
+  86.85  cosigner-a  signed  size=4151  subtrees=[[4096, 4128], [4128, 4151]]  after=4111
+  86.87  cosigner-b  signed  size=4151  subtrees=[[4096, 4128], [4128, 4151]]  after=4111
+  86.87  ca          checkpoint  size=4151  root="da698c317c3c50e7063b70d4998dd624f0425ed57526358289f7fe4a57ff8601"  signed_by=["32473.10", "32473.21", "32473.22"]
+  86.98  publisher   landmark ready for clients  number=19
+  87.86  cosigner-a  signed  size=4181  subtrees=[[4144, 4160], [4160, 4181]]  after=4151
+  87.87  cosigner-b  signed  size=4181  subtrees=[[4144, 4160], [4160, 4181]]  after=4151
+  87.88  ca          checkpoint  size=4181  root="db6b307ef926bbff8e3e8b3acdb8048ec0d4b80b652109a591e6480354950dcf"  signed_by=["32473.10", "32473.21", "32473.22"]
+  88.89  cosigner-a  signed  size=4221  subtrees=[[4176, 4192], [4192, 4221]]  after=4181
+  88.92  cosigner-b  signed  size=4221  subtrees=[[4176, 4192], [4192, 4221]]  after=4181
+  88.92  ca          checkpoint  size=4221  root="785b61512d2ae3aef7bec345e978ddcaa308804a5931f614d414c71197f166c3"  signed_by=["32473.10", "32473.21", "32473.22"]
+  89.85  cosigner-a  signed  size=4261  subtrees=[[4220, 4224], [4224, 4261]]  after=4221
+  89.87  cosigner-b  signed  size=4261  subtrees=[[4220, 4224], [4224, 4261]]  after=4221
+  89.88  ca          checkpoint  size=4261  root="596c323ce36bcdf9220fbec514b6b0f2760d585345d6308c2aad1440e325aa08"  signed_by=["32473.10", "32473.21", "32473.22"]
+  90.30  ca          landmark  number=20  size=4261
+  90.86  cosigner-a  signed  size=4301  subtrees=[[4256, 4288], [4288, 4301]]  after=4261
+  90.88  cosigner-b  signed  size=4301  subtrees=[[4256, 4288], [4288, 4301]]  after=4261
+  90.88  ca          checkpoint  size=4301  root="d584b92f9bf8fd1ba8e9d82baf10aff219107875401701e66822a439a2b55e51"  signed_by=["32473.10", "32473.21", "32473.22"]
+  90.99  publisher   landmark ready for clients  number=20
+  91.88  cosigner-a  signed  size=4341  subtrees=[[4288, 4320], [4320, 4341]]  after=4301
+  91.92  cosigner-b  signed  size=4341  subtrees=[[4288, 4320], [4320, 4341]]  after=4301
+  91.92  ca          checkpoint  size=4341  root="2c21e66f3908e203380d8b0b640d9ec23ace2336be0cb79296ab360753ae1e5f"  signed_by=["32473.10", "32473.21", "32473.22"]
+  92.87  cosigner-a  signed  size=4381  subtrees=[[4336, 4352], [4352, 4381]]  after=4341
+  92.89  cosigner-b  signed  size=4381  subtrees=[[4336, 4352], [4352, 4381]]  after=4341
+  92.89  ca          checkpoint  size=4381  root="a776d0875fcb068d2215a01501bfb1e9861ef85c97e87be636d4ff27a08a3eb5"  signed_by=["32473.10", "32473.21", "32473.22"]
+  93.93  cosigner-a  signed  size=4421  subtrees=[[4352, 4416], [4416, 4421]]  after=4381
+  93.96  cosigner-b  signed  size=4421  subtrees=[[4352, 4416], [4416, 4421]]  after=4381
+  93.97  ca          checkpoint  size=4421  root="27b423a22c9e58107cc9f033ed323cf3a9186cc49656d616c2bf17e5a7cd7efb"  signed_by=["32473.10", "32473.21", "32473.22"]
+  94.30  ca          landmark  number=21  size=4421
+  94.85  cosigner-a  signed  size=4461  subtrees=[[4416, 4448], [4448, 4461]]  after=4421
+  94.89  cosigner-b  signed  size=4461  subtrees=[[4416, 4448], [4448, 4461]]  after=4421
+  94.89  ca          checkpoint  size=4461  root="93ac8d043c4ef14e5f6899e0c3b98bfa6ac4f3033e9ad3ef75dd39f109f6b8cc"  signed_by=["32473.10", "32473.21", "32473.22"]
+  94.99  publisher   landmark ready for clients  number=21
+  95.86  cosigner-a  signed  size=4501  subtrees=[[4448, 4480], [4480, 4501]]  after=4461
+  95.90  cosigner-b  signed  size=4501  subtrees=[[4448, 4480], [4480, 4501]]  after=4461
+  95.91  ca          checkpoint  size=4501  root="11681fc0bcd40535697b263d79ac74c69652008ad36d6396964c3c32f2f14e7c"  signed_by=["32473.10", "32473.21", "32473.22"]
+  96.86  cosigner-a  signed  size=4541  subtrees=[[4496, 4512], [4512, 4541]]  after=4501
+  96.88  cosigner-b  signed  size=4541  subtrees=[[4496, 4512], [4512, 4541]]  after=4501
+  96.88  ca          checkpoint  size=4541  root="ae38df3276514e2a7f549892b9f544667a8e1039ae7db1f19bc900e6a2f79860"  signed_by=["32473.10", "32473.21", "32473.22"]
+  97.86  cosigner-a  signed  size=4581  subtrees=[[4540, 4544], [4544, 4581]]  after=4541
+  97.88  cosigner-b  signed  size=4581  subtrees=[[4540, 4544], [4544, 4581]]  after=4541
+  97.89  ca          checkpoint  size=4581  root="3cbb9eb09651eb1e12e848b6a939b502242738cfc515dfd00b0e2c0f2b6e2b21"  signed_by=["32473.10", "32473.21", "32473.22"]
+  98.30  ca          landmark  number=22  size=4581
+  98.86  cosigner-a  signed  size=4621  subtrees=[[4576, 4608], [4608, 4621]]  after=4581
+  98.87  cosigner-b  signed  size=4621  subtrees=[[4576, 4608], [4608, 4621]]  after=4581
+  98.88  ca          checkpoint  size=4621  root="98748398afd2693788b0ba3010e493a7bf2b79f9f5a378edd0c3e4dd7d7c2fc5"  signed_by=["32473.10", "32473.21", "32473.22"]
+  98.99  publisher   landmark ready for clients  number=22
+  99.88  cosigner-a  signed  size=4661  subtrees=[[4608, 4640], [4640, 4661]]  after=4621
+  99.90  cosigner-b  signed  size=4661  subtrees=[[4608, 4640], [4640, 4661]]  after=4621
+  99.91  ca          checkpoint  size=4661  root="fea57a44d1bf6649709556b644819b32372760b689648c7e798492e09ddf528a"  signed_by=["32473.10", "32473.21", "32473.22"]
+  99.92  web         a connection failed  text="ConnectionError('the other side hung up')"
+ 100.87  cosigner-a  signed  size=4701  subtrees=[[4656, 4672], [4672, 4701]]  after=4661
+ 100.89  cosigner-b  signed  size=4701  subtrees=[[4656, 4672], [4672, 4701]]  after=4661
+ 100.89  ca          checkpoint  size=4701  root="63cd8ba92b9dc2b916e3e569466db0895530fb4adfd4cab68c52024561d14b45"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 101.87  cosigner-a  signed  size=4741  subtrees=[[4672, 4736], [4736, 4741]]  after=4701
+ 101.93  cosigner-b  signed  size=4741  subtrees=[[4672, 4736], [4736, 4741]]  after=4701
+ 101.93  ca          checkpoint  size=4741  root="c1552dfdcac95f1e1ffdeb285a013b0f0d681c4bcc251214e110ff49862d6eac"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 102.30  ca          landmark  number=23  size=4741
+ 102.87  cosigner-a  signed  size=4781  subtrees=[[4736, 4768], [4768, 4781]]  after=4741
+ 102.91  cosigner-b  signed  size=4781  subtrees=[[4736, 4768], [4768, 4781]]  after=4741
+ 102.91  ca          checkpoint  size=4781  root="55d07cc8d2c8e5f0eb6a333cdc33b0ac5f65fa63bb3fb318f2528cfb7acb7274"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 102.99  publisher   landmark ready for clients  number=23
+ 103.88  cosigner-a  signed  size=4821  subtrees=[[4768, 4800], [4800, 4821]]  after=4781
+ 103.90  cosigner-b  signed  size=4821  subtrees=[[4768, 4800], [4800, 4821]]  after=4781
+ 103.90  ca          checkpoint  size=4821  root="7c69809676d792751f6c150061b09286bb172437e995a9302b65c62d667853d3"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 104.86  cosigner-a  signed  size=4861  subtrees=[[4816, 4832], [4832, 4861]]  after=4821
+ 104.89  cosigner-b  signed  size=4861  subtrees=[[4816, 4832], [4832, 4861]]  after=4821
+ 104.90  ca          checkpoint  size=4861  root="41f36784f3a4c6544d3252129bfbb636e08101a6abc1b973243321684d0f6fb8"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 105.88  cosigner-a  signed  size=4901  subtrees=[[4860, 4864], [4864, 4901]]  after=4861
+ 105.91  cosigner-b  signed  size=4901  subtrees=[[4860, 4864], [4864, 4901]]  after=4861
+ 105.91  ca          checkpoint  size=4901  root="59796f1093c1989e32fb57a24fd8011dcded2d52563abb9bfbf52ac05734f8f9"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 106.30  ca          landmark  number=24  size=4901
+ 106.63  cheat       ready
+ 106.88  cosigner-a  signed  size=4941  subtrees=[[4896, 4928], [4928, 4941]]  after=4901
+ 106.91  cosigner-b  signed  size=4941  subtrees=[[4896, 4928], [4928, 4941]]  after=4901
+ 106.92  ca          checkpoint  size=4941  root="7693d1117a3d972a3028589f6f2d12032bd0f8b8a5b5bb097d4797b98ccb0fd4"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 107.01  publisher   landmark ready for clients  number=24
+ 107.87  cosigner-a  signed  size=4971  subtrees=[[4928, 4960], [4960, 4971]]  after=4941
+ 107.90  cosigner-b  signed  size=4971  subtrees=[[4928, 4960], [4960, 4971]]  after=4941
+ 107.90  ca          checkpoint  size=4971  root="ca95c2a34fa7fc5ad455c4bd3f074b9b054299fb16f242f0fc3ac3608b1aa781"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 108.90  cosigner-a  signed  size=5011  subtrees=[[4960, 4992], [4992, 5011]]  after=4971
+ 108.92  cosigner-b  signed  size=5011  subtrees=[[4960, 4992], [4992, 5011]]  after=4971
+ 108.94  ca          checkpoint  size=5011  root="24ebe48e8a2cb27d26635318a07e326e8a543af7e034bd845206c91247848485"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 109.92  cosigner-a  signed  size=5051  subtrees=[[5008, 5024], [5024, 5051]]  after=5011
+ 109.94  cosigner-b  signed  size=5051  subtrees=[[5008, 5024], [5024, 5051]]  after=5011
+ 109.94  ca          checkpoint  size=5051  root="46ccf4d90f10c9d315b1bc56e6d376c208f5e1818a5b8d6009b143a17cb4c343"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 110.08  web         answered a client  client="10.77.3.230"  offers=["32473.10.2.1.13"]  certificate=1782  sent=4248
+ 110.30  ca          landmark  number=25  size=5051
+ 110.92  cosigner-a  signed  size=5091  subtrees=[[5048, 5056], [5056, 5091]]  after=5051
+ 110.96  cosigner-b  signed  size=5091  subtrees=[[5048, 5056], [5056, 5091]]  after=5051
+ 110.96  ca          checkpoint  size=5091  root="1e344f976470535d9a6362e5978832ce989701c15bf0cc6dca4b69ea69d20ec3"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 111.01  publisher   landmark ready for clients  number=25
+ 111.88  cosigner-a  signed  size=5131  subtrees=[[5088, 5120], [5120, 5131]]  after=5091
+ 111.90  cosigner-b  signed  size=5131  subtrees=[[5088, 5120], [5120, 5131]]  after=5091
+ 111.90  ca          checkpoint  size=5131  root="8546b5ceb2bd51b63ef736e27390a9213d389123d56e80903c2305ef8fc8480a"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 112.46  web         answered a client  client="10.77.3.230"  offers=["32473.10"]  certificate=8999  sent=11465
+ 112.89  cosigner-a  signed  size=5171  subtrees=[[5120, 5152], [5152, 5171]]  after=5131
+ 112.91  cosigner-b  signed  size=5171  subtrees=[[5120, 5152], [5152, 5171]]  after=5131
+ 112.92  ca          checkpoint  size=5171  root="927a5b08a39edbb46db5d4984833689fa6f77ce738bbe4c649102cb7ec862171"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 113.89  cosigner-a  signed  size=5211  subtrees=[[5168, 5184], [5184, 5211]]  after=5171
+ 113.90  cosigner-b  signed  size=5211  subtrees=[[5168, 5184], [5184, 5211]]  after=5171
+ 113.91  ca          checkpoint  size=5211  root="c8f468138bb476dd05c2912df911f6ba559db79a5037867d224eded3fdbc649d"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 114.31  ca          landmark  number=26  size=5211
+ 114.55  web         answered a client  client="10.77.3.230"  offers=["32473.10.2.1.13"]  certificate=1782  sent=4248
+ 114.89  cosigner-a  signed  size=5251  subtrees=[[5184, 5248], [5248, 5251]]  after=5211
+ 114.91  cosigner-b  signed  size=5251  subtrees=[[5184, 5248], [5248, 5251]]  after=5211
+ 114.91  ca          checkpoint  size=5251  root="b740c3634954b8e0e85f6e4334d30d4deeb56368c5734bba95ca399b6fad311c"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 115.06  publisher   landmark ready for clients  number=26
+ 115.91  cosigner-a  signed  size=5291  subtrees=[[5248, 5280], [5280, 5291]]  after=5251
+ 115.93  cosigner-b  signed  size=5291  subtrees=[[5248, 5280], [5280, 5291]]  after=5251
+ 115.93  ca          checkpoint  size=5291  root="3a1b54a6d240d47c3879298cda61d3c85086cee1aafd2160d62dcf1b551699fd"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 116.90  cosigner-a  signed  size=5331  subtrees=[[5280, 5312], [5312, 5331]]  after=5291
+ 116.93  cosigner-b  signed  size=5331  subtrees=[[5280, 5312], [5312, 5331]]  after=5291
+ 116.93  ca          checkpoint  size=5331  root="80e1c0ea07730ff424425c1a5e06cf33920ded847d5b0daa39bf583a8bcf0d49"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 117.90  cosigner-a  signed  size=5371  subtrees=[[5328, 5344], [5344, 5371]]  after=5331
+ 117.92  cosigner-b  signed  size=5371  subtrees=[[5328, 5344], [5344, 5371]]  after=5331
+ 117.92  ca          checkpoint  size=5371  root="a33aefa54d5aa61cb6ed666bac288e57905f0316bdf5d5bdb35959ca8e798d4b"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 118.31  ca          landmark  number=27  size=5371
+ 118.88  cosigner-a  signed  size=5411  subtrees=[[5368, 5376], [5376, 5411]]  after=5371
+ 118.90  cosigner-b  signed  size=5411  subtrees=[[5368, 5376], [5376, 5411]]  after=5371
+ 118.90  ca          checkpoint  size=5411  root="78d37a1ef1a50548cb259d74208070e6a4c0a311e7807289a3f6d00d82ff246f"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 119.04  publisher   landmark ready for clients  number=27
+ 119.35  web         answered a client  client="10.77.3.230"  offers=["32473.10.2.1.999999"]  certificate=1782  sent=4248
+ 119.89  cosigner-a  signed  size=5451  subtrees=[[5408, 5440], [5440, 5451]]  after=5411
+ 119.91  cosigner-b  signed  size=5451  subtrees=[[5408, 5440], [5440, 5451]]  after=5411
+ 119.91  ca          checkpoint  size=5451  root="5a164ddb30e0d6344ad4379c980a1eba3dce0d02f1b382bce8d2e7824a5bd6ee"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 120.89  cosigner-a  signed  size=5491  subtrees=[[5440, 5472], [5472, 5491]]  after=5451
+ 120.93  cosigner-b  signed  size=5491  subtrees=[[5440, 5472], [5472, 5491]]  after=5451
+ 120.93  ca          checkpoint  size=5491  root="4c904098f2d81dedf5a194c2491243fc170755da9b1e36a4b01dbfde6436db0b"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 121.90  cosigner-a  signed  size=5531  subtrees=[[5488, 5504], [5504, 5531]]  after=5491
+ 121.93  cosigner-b  signed  size=5531  subtrees=[[5488, 5504], [5504, 5531]]  after=5491
+ 121.94  ca          checkpoint  size=5531  root="23d2991064eba29d6b05bfe4ca206db7e679ca9fe635458a0b9b117bfc212c7e"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 122.31  ca          landmark  number=28  size=5531
+ 122.90  cosigner-a  signed  size=5571  subtrees=[[5504, 5568], [5568, 5571]]  after=5531
+ 122.92  cosigner-b  signed  size=5571  subtrees=[[5504, 5568], [5568, 5571]]  after=5531
+ 122.92  ca          checkpoint  size=5571  root="d8a8a77ff348ec80601529fbdbcfc0b4f10a8789cf4c44e6255a6c3276596f9e"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 123.05  publisher   landmark ready for clients  number=28
+ 123.90  cosigner-a  signed  size=5612  subtrees=[[5568, 5600], [5600, 5612]]  after=5571
+ 123.92  cosigner-b  signed  size=5612  subtrees=[[5568, 5600], [5600, 5612]]  after=5571
+ 123.92  ca          checkpoint  size=5612  root="22f45fdde2da8574573e3084c803bbae78b4adbd2ab6b294f005c7afc84b76d3"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 124.40  monitor     ALERT  kind="unexpected name"  text="bank.test"  index=5601
+ 124.91  cosigner-a  signed  size=5652  subtrees=[[5600, 5632], [5632, 5652]]  after=5612
+ 124.92  cosigner-b  signed  size=5652  subtrees=[[5600, 5632], [5632, 5652]]  after=5612
+ 124.93  ca          checkpoint  size=5652  root="1112edf5e368bac6c0c3188a1c4b39456a470c58ef1065d1a0d1de1d92936017"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 125.90  cosigner-a  signed  size=5692  subtrees=[[5648, 5664], [5664, 5692]]  after=5652
+ 125.93  cosigner-b  signed  size=5692  subtrees=[[5648, 5664], [5664, 5692]]  after=5652
+ 125.94  ca          checkpoint  size=5692  root="7b466fb634fb0719778c9a3ce77c3fd5d5a8f8cbd4397c41c891d4a596f51475"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 126.31  ca          landmark  number=29  size=5692
+ 126.92  cosigner-a  refused to sign  size=5732  reason="the tree of 5732 doesn't contain the tree of 5692 that was signed before"
+ 126.97  cosigner-b  refused to sign  size=5732  reason="the tree of 5732 doesn't contain the tree of 5692 that was signed before"
+ 126.97  ca          no co-signature  size=5732  reason="the tree of 5732 doesn't contain the tree of 5692 that was signed before"
+ 126.97  ca          no co-signature  size=5732  reason="the tree of 5732 doesn't contain the tree of 5692 that was signed before"
+ 127.05  publisher   problem  text="Refused(\"a landmark isn't part of the co-signed tree\")"
+ 127.93  cosigner-a  refused to sign  size=5772  reason="the tree of 5772 doesn't contain the tree of 5692 that was signed before"
+ 127.95  cosigner-b  refused to sign  size=5772  reason="the tree of 5772 doesn't contain the tree of 5692 that was signed before"
+ 127.96  ca          no co-signature  size=5772  reason="the tree of 5772 doesn't contain the tree of 5692 that was signed before"
+ 127.96  ca          no co-signature  size=5772  reason="the tree of 5772 doesn't contain the tree of 5692 that was signed before"
+ 128.05  publisher   problem  text="Refused(\"a landmark isn't part of the co-signed tree\")"
+ 128.91  cosigner-a  refused to sign  size=5812  reason="the tree of 5812 doesn't contain the tree of 5692 that was signed before"
+ 128.93  cosigner-b  refused to sign  size=5812  reason="the tree of 5812 doesn't contain the tree of 5692 that was signed before"
+ 128.93  ca          no co-signature  size=5812  reason="the tree of 5812 doesn't contain the tree of 5692 that was signed before"
+ 128.93  ca          no co-signature  size=5812  reason="the tree of 5812 doesn't contain the tree of 5692 that was signed before"
+ 129.04  publisher   problem  text="Refused(\"a landmark isn't part of the co-signed tree\")"
+ 129.91  cosigner-a  refused to sign  size=5852  reason="the tree of 5852 doesn't contain the tree of 5692 that was signed before"
+ 129.93  cosigner-b  refused to sign  size=5852  reason="the tree of 5852 doesn't contain the tree of 5692 that was signed before"
+ 129.93  ca          no co-signature  size=5852  reason="the tree of 5852 doesn't contain the tree of 5692 that was signed before"
+ 129.93  ca          no co-signature  size=5852  reason="the tree of 5852 doesn't contain the tree of 5692 that was signed before"
+ 130.05  publisher   problem  text="Refused(\"a landmark isn't part of the co-signed tree\")"
+ 130.92  cosigner-a  signed  size=5892  subtrees=[[5632, 5888], [5888, 5892]]  after=5692
+ 130.93  cosigner-b  signed  size=5892  subtrees=[[5632, 5888], [5888, 5892]]  after=5692
+ 130.94  ca          checkpoint  size=5892  root="9ef9e334ceeb37926c1535964c66d97fadc077583836acd1cfa42a73e1b02d40"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 131.05  publisher   landmark ready for clients  number=29
+ 131.90  cosigner-a  signed  size=5932  subtrees=[[5888, 5920], [5920, 5932]]  after=5892
+ 131.91  cosigner-b  signed  size=5932  subtrees=[[5888, 5920], [5920, 5932]]  after=5892
+ 131.92  ca          checkpoint  size=5932  root="5e6ba72be978a1c9ad2b34f4b1ab3c8a59eafa7e603cc7bdfe89400bb7b7b24a"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 132.91  cosigner-a  signed  size=5972  subtrees=[[5920, 5952], [5952, 5972]]  after=5932
+ 132.92  cosigner-b  signed  size=5972  subtrees=[[5920, 5952], [5952, 5972]]  after=5932
+ 132.92  ca          checkpoint  size=5972  root="697f5aaf5cbe329dd4869faadb69118779ec42aa61b60dd3b9c2472d73513361"  signed_by=["32473.10", "32473.21", "32473.22"]
+ 133.90  cosigner-a  signed  size=6012  subtrees=[[5968, 5984], [5984, 6012]]  after=5972
+ 133.92  cosigner-b  signed  size=6012  subtrees=[[5968, 5984], [5984, 6012]]  after=5972

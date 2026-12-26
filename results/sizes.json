@@ -1,0 +1,852 @@
+{
+ "quick": false,
+ "ordinary": {
+  "parts": [
+   [
+    "handshake signature",
+    2420
+   ],
+   [
+    "the server's key",
+    1312
+   ],
+   [
+    "signature on the server's certificate",
+    2420
+   ],
+   [
+    "signed timestamp of log 1",
+    2420
+   ],
+   [
+    "signed timestamp of log 2",
+    2420
+   ],
+   [
+    "the intermediate's key",
+    1312
+   ],
+   [
+    "signature on the intermediate",
+    2420
+   ]
+  ],
+  "sum": 14724,
+  "certificates": [
+   8880,
+   3926
+  ],
+  "sent": 15275
+ },
+ "trees": [
+  {
+   "entries": 1000,
+   "measured": true,
+   "sampled": 341,
+   "whole": {
+    "proof_max": 320,
+    "proof_mean": 319.4,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       320
+      ]
+     ],
+     "sum": 4052,
+     "certificates": [
+      1855
+     ],
+     "sent": 4321
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       320
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11312,
+     "certificates": [
+      9136
+     ],
+     "sent": 11602
+    }
+   },
+   "draft": {
+    "proof_max": 288,
+    "proof_mean": 287.4,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       288
+      ]
+     ],
+     "sum": 4020,
+     "certificates": [
+      1823
+     ],
+     "sent": 4289
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       288
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11280,
+     "certificates": [
+      9104
+     ],
+     "sent": 11570
+    }
+   },
+   "hash_storage_mib": 64.0
+  },
+  {
+   "entries": 10000,
+   "measured": true,
+   "sampled": 390,
+   "whole": {
+    "proof_max": 448,
+    "proof_mean": 436.5,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       448
+      ]
+     ],
+     "sum": 4180,
+     "certificates": [
+      1983
+     ],
+     "sent": 4449
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       448
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11440,
+     "certificates": [
+      9264
+     ],
+     "sent": 11730
+    }
+   },
+   "draft": {
+    "proof_max": 416,
+    "proof_mean": 404.5,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       416
+      ]
+     ],
+     "sum": 4148,
+     "certificates": [
+      1951
+     ],
+     "sent": 4417
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       416
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11408,
+     "certificates": [
+      9232
+     ],
+     "sent": 11698
+    }
+   },
+   "hash_storage_mib": 64.0
+  },
+  {
+   "entries": 65536,
+   "measured": true,
+   "sampled": 402,
+   "whole": {
+    "proof_max": 512,
+    "proof_mean": 512.0,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       512
+      ]
+     ],
+     "sum": 4244,
+     "certificates": [
+      2047
+     ],
+     "sent": 4513
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       512
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11504,
+     "certificates": [
+      9328
+     ],
+     "sent": 11794
+    }
+   },
+   "draft": {
+    "proof_max": 480,
+    "proof_mean": 480.0,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       480
+      ]
+     ],
+     "sum": 4212,
+     "certificates": [
+      2015
+     ],
+     "sent": 4481
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       480
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11472,
+     "certificates": [
+      9296
+     ],
+     "sent": 11762
+    }
+   },
+   "hash_storage_mib": 64.0
+  },
+  {
+   "entries": 100000,
+   "measured": true,
+   "sampled": 402,
+   "whole": {
+    "proof_max": 544,
+    "proof_mean": 541.1,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       544
+      ]
+     ],
+     "sum": 4276,
+     "certificates": [
+      2079
+     ],
+     "sent": 4545
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       544
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11536,
+     "certificates": [
+      9360
+     ],
+     "sent": 11826
+    }
+   },
+   "draft": {
+    "proof_max": 512,
+    "proof_mean": 509.1,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       512
+      ]
+     ],
+     "sum": 4244,
+     "certificates": [
+      2047
+     ],
+     "sent": 4513
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       512
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11504,
+     "certificates": [
+      9328
+     ],
+     "sent": 11794
+    }
+   },
+   "hash_storage_mib": 64.0
+  },
+  {
+   "entries": 1000000,
+   "measured": true,
+   "sampled": 401,
+   "whole": {
+    "proof_max": 640,
+    "proof_mean": 638.2,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       640
+      ]
+     ],
+     "sum": 4372,
+     "certificates": [
+      2175
+     ],
+     "sent": 4641
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       640
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11632,
+     "certificates": [
+      9456
+     ],
+     "sent": 11922
+    }
+   },
+   "draft": {
+    "proof_max": 608,
+    "proof_mean": 606.2,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       608
+      ]
+     ],
+     "sum": 4340,
+     "certificates": [
+      2143
+     ],
+     "sent": 4609
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       608
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11600,
+     "certificates": [
+      9424
+     ],
+     "sent": 11890
+    }
+   },
+   "hash_storage_mib": 64.0
+  },
+  {
+   "entries": 1048576,
+   "measured": true,
+   "sampled": 402,
+   "whole": {
+    "proof_max": 640,
+    "proof_mean": 640.0,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       640
+      ]
+     ],
+     "sum": 4372,
+     "certificates": [
+      2175
+     ],
+     "sent": 4641
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       640
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11632,
+     "certificates": [
+      9456
+     ],
+     "sent": 11922
+    }
+   },
+   "draft": {
+    "proof_max": 608,
+    "proof_mean": 608.0,
+    "small": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       608
+      ]
+     ],
+     "sum": 4340,
+     "certificates": [
+      2143
+     ],
+     "sent": 4609
+    },
+    "large": {
+     "parts": [
+      [
+       "handshake signature",
+       2420
+      ],
+      [
+       "the server's key",
+       1312
+      ],
+      [
+       "inclusion proof",
+       608
+      ],
+      [
+       "signature of the authority",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.21",
+       2420
+      ],
+      [
+       "signature of co-signer 32473.22",
+       2420
+      ]
+     ],
+     "sum": 11600,
+     "certificates": [
+      9424
+     ],
+     "sent": 11890
+    }
+   },
+   "hash_storage_mib": 64.0
+  },
+  {
+   "entries": 4194304,
+   "measured": false,
+   "whole": {
+    "proof_max": 704,
+    "small": {
+     "sum": 4436
+    }
+   },
+   "draft": {
+    "proof_max": 672,
+    "small": {
+     "sum": 4404
+    }
+   },
+   "hash_storage_mib": 256.0
+  },
+  {
+   "entries": 5400000,
+   "measured": false,
+   "whole": {
+    "proof_max": 736,
+    "small": {
+     "sum": 4468
+    }
+   },
+   "draft": {
+    "proof_max": 704,
+    "small": {
+     "sum": 4436
+    }
+   },
+   "hash_storage_mib": 329.6
+  },
+  {
+   "entries": 16777216,
+   "measured": false,
+   "whole": {
+    "proof_max": 768,
+    "small": {
+     "sum": 4500
+    }
+   },
+   "draft": {
+    "proof_max": 736,
+    "small": {
+     "sum": 4468
+    }
+   },
+   "hash_storage_mib": 1024.0
+  }
+ ],
+ "landmark_shapes": {
+  "new_entries": 1048576,
+  "random_starts": 2000,
+  "longest_proof_bytes": {
+   "640": 2000
+  }
+ },
+ "landmark_update": {
+  "landmarks": 168,
+  "subtrees": 336,
+  "hash_bytes": 10752,
+  "proof_bytes": 96736,
+  "signature_bytes": 7260,
+  "sent_as_json": 210625
+ },
+ "log_entry_bytes": 187,
+ "ordinary_certificate_bytes": 8880,
+ "build": {
+  "entries": 1048576,
+  "seconds": 16.8,
+  "peak_memory_mib": 104
+ },
+ "expected": {
+  "ordinary": 14724,
+  "landmark_at_a_million": 4372
+ }
+}
