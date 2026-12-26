@@ -3,6 +3,7 @@
 It plays the ten steps of the design once and writes what really happened to a JSON file.
 """
 import json
+import os
 import random
 import subprocess
 import time
@@ -11,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PREFIX = "pqclab-p03-"
 NETWORKS = {"ca": "10.77.3.0/25", "clients": "10.77.3.128/25"}
+USER = f"{os.getuid()}:{os.getgid()}" if hasattr(os, "getuid") else "10001:10001"  # never root; on Linux and macOS, whoever owns the files
 SITES = [f"site-{i:04}.test" for i in range(200)] + ["shop.test"]
 
 
@@ -45,7 +47,7 @@ class Live:
         (first, ip), *others = addresses.items()
         full = f"{PREFIX}live-{name}"
         docker("create", "--name", full, "--hostname", name, "--network", PREFIX + first, "--ip", ip, "--memory", memory, "--cpus", "1", "--pids-limit", "100",
-               "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--read-only", "--user", "10001:10001",
+               "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--read-only", "--user", USER,
                "--tmpfs", "/state:mode=1777,size=32m", "--tmpfs", "/tmp:mode=1777,size=16m",
                "-v", f"{ROOT / 'mtc'}:/work/mtc:ro", "-v", f"{ROOT / 'lab'}:/work/lab:ro",
                *(["-v", f"{self.work / 'trust.json'}:/trust.json:ro"] if trust else []),

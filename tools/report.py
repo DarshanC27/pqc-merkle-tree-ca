@@ -93,7 +93,7 @@ def results_page(r):
                   note=f"{number(r.simulate['clients'])} simulated clients, {r.simulate['visits_each']} {'visit' if r.simulate['visits_each'] == 1 else 'visits'} each. Certificates live 7 days and are renewed after 75% of that time. This is a model of time, without sockets."),
         k.section("Each attack was refused, and got through once its check was removed",
                   k.grid(["All checks", "One check removed"], [(a["title"], [("good", "Refused", a["reason"]) if a["refused"] else ("bad", "Accepted"), ("bad", "Got through", f"without: {through[a['name']]}") if a["name"] in through else ("none", "Not tried")]) for a in r.attacks],
-                         corner="Attack", legend=[("good", "Refused or noticed"), ("bad", "Got through")]),
+                         corner="Attack", legend=[("good", "Refused"), ("bad", "Got through")]),
                   note=f"{len(r.attacks)} attacks on the client and the co-signers. {len(r.checks['checks'])} checks were deleted one at a time from a copy of the code. This shows that each check does work that no other check does."),
     ]
     if noticed:

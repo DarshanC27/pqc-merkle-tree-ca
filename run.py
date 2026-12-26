@@ -22,6 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 RESULTS, WORK = ROOT / "results", ROOT / "results" / "work"
 sys.path.insert(0, str(ROOT))
+from lab.live import USER, record  # noqa: E402
+
 FILES = b"".join((ROOT / "docker" / f).read_bytes().replace(b"\r\n", b"\n") for f in ("Dockerfile", "requirements.txt"))
 IMAGE = f"pqclab-p03-lab:{hashlib.sha256(FILES).hexdigest()[:12]}"  # a changed recipe gets a new image
 
@@ -39,7 +41,7 @@ def box(*command, memory="900m", show=False, env=()):
     """Run one command in a container without a network and without the right to change any file. Returns what it printed."""
     began = time.time()
     process = subprocess.Popen(["docker", "run", "--rm", "--name", f"pqclab-p03-box-{os.getpid()}", "--network", "none", "--memory", memory, "--cpus", "4",
-                                "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--read-only", "--user", "10001:10001",
+                                "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--read-only", "--user", USER,
                                 "--tmpfs", "/tmp:mode=1777,size=256m", "-e", "HOME=/tmp",
                                 *(x for e in env for x in ("-e", e)), "-v", f"{ROOT}:/work:ro", IMAGE, "python", *command],
                                stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
@@ -55,7 +57,6 @@ def box(*command, memory="900m", show=False, env=()):
 
 def live(out, trials=0):
     """The ten steps with real containers and networks. See lab/live.py."""
-    from lab.live import record
     began = time.time()
     result = record(IMAGE, out, WORK / "live", trials)
     for s in result["steps"]:
