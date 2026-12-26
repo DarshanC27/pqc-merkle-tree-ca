@@ -9,8 +9,8 @@ A working certificate authority, log, two co-signers, monitor and client. It mea
 ## What it found
 
 - The small certificate needs 4,372 bytes of keys, signatures and proof in each connection. An ordinary chain signed with ML-DSA-44 needs 14,724. That is 70% less, in a tree of 1,048,576 certificates.
-- All 31 attacks were refused or noticed: altered proofs, false hashes, rewritten history, missing co-signatures and more. Deleting any one of the 25 checks let an attack through, so each check is needed.
-- The saving needs fresh landmarks. If clients update daily, they can use the small form in 90 of 100 visits. If they update weekly, in 37.
+- All 31 attacks were refused by the client or the co-signers: altered proofs, false hashes, rewritten history, missing co-signatures and more. Deleting any one of the 25 checks let an attack through, so each check is needed.
+- The saving needs fresh landmarks. If clients update daily, they can use the small form in 90 of 100 visits. If the server also keeps its previous certificate, as the draft recommends, that becomes 100. With weekly updates the figures are 37 and 62.
 
 ## Run it
 

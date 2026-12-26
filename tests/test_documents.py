@@ -20,12 +20,12 @@ def saved():
 def test_the_documents_quote_the_saved_run(saved, name):
     text = (ROOT / name).read_text(encoding="utf-8")
     daily, weekly = (f"{saved.share[(u, 'hourly', False)]:.0f} of 100 visits" for u in ("every day", "every week"))
-    facts = [report.number(saved.small["sum"]), report.number(saved.ordinary["sum"]), f"All {len(saved.attacks)} attacks were refused", daily]
+    facts = [report.number(saved.small["sum"]), report.number(saved.ordinary["sum"]), f"All {len(saved.attacks)} attacks were refused by the client or the co-signers", daily]
     if name == "REPORT.md":
         facts += [report.number(saved.large["sum"]), report.number(saved.small["sent"]), report.number(saved.ordinary["sent"]), report.number(saved.sizes["landmark_update"]["hash_bytes"])]
         facts += [f"| {s} s | {middle:.1f} s | {longest:.1f} s |" for s, (middle, longest) in saved.noticed().items()]
         facts += [f"| {s['median_ms']:.2f} | {s['p95_ms']:.2f} |" for s in saved.timing["steps"].values()]
-        facts += [f"| {100 * a['share']:.1f}% | {100 * b['share']:.1f}% |" for a, b in zip(saved.simulate["rows"][::2], saved.simulate["rows"][1::2])]
+        facts += [f"| {report.shown(a['share'])}% | {report.shown(b['share'])}% |" for a, b in zip(saved.simulate["rows"][::2], saved.simulate["rows"][1::2])]
     assert [f for f in facts if f not in text] == []
 
 

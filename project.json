@@ -4,7 +4,7 @@
   "title": "A small certificate authority built on Merkle Tree Certificates",
   "tagline": "A working authority, log, co-signers, monitor and client for certificates that carry one proof instead of signatures",
   "question": "How many bytes does a web server save when its certificate carries one Merkle proof instead of signatures, and does a client still refuse every forgery?",
-  "answer": "The small certificate needs 4,372 bytes of keys, signatures and proof in each connection, against 14,724 for an ordinary chain signed with ML-DSA-44. The client, the co-signers and the monitor refused or noticed 31 of 31 attacks. If clients update daily, 90 of 100 visits can use the small form; the others need a larger one.",
+  "answer": "The small certificate needs 4,372 bytes of keys, signatures and proof in each connection, against 14,724 for an ordinary chain signed with ML-DSA-44. The client and the co-signers refused 31 of 31 attacks. If clients update daily, 90 of 100 visits can use the small form, or 100 if the server also keeps its previous certificate.",
   "headline": [
     {
       "value": "4,372",
@@ -12,7 +12,7 @@
     },
     {
       "value": "31 of 31",
-      "label": "attacks refused or noticed"
+      "label": "attacks refused"
     },
     {
       "value": "90%",

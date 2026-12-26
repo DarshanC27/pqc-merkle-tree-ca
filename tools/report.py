@@ -25,6 +25,11 @@ def number(n):
     return f"{n:,}"
 
 
+def shown(share):
+    """A share in %, with one decimal. Only a real 100 looks like 100."""
+    return 100.0 if share == 1 else min(round(100 * share, 1), 99.9)
+
+
 class Results:
     """The saved files of one run, and the few figures that several pages share."""
     def __init__(self, source):
@@ -37,7 +42,7 @@ class Results:
         self.small, self.large = (self.million["whole"].get(f) for f in ("small", "large"))
         if self.large is None:  # a quick run stops at a smaller tree
             self.large = max((t for t in self.sizes["trees"] if t["measured"]), key=lambda t: t["entries"])["whole"]["large"]
-        self.share = {(r["update"], r["landmarks"], r["server_keeps_old"]): 100 * r["share"] for r in self.simulate["rows"]}
+        self.share = {(r["update"], r["landmarks"], r["server_keeps_old"]): shown(r["share"]) for r in self.simulate["rows"]}
         self.attacks = self.checks["attacks"]
 
     def noticed(self):
@@ -64,7 +69,7 @@ def results_page(r):
         k.tiles([(number(r.small["sum"]), "bytes of keys, signatures and proof in one connection with the small form", "Tree of 1,048,576 certificates"),
                  (number(r.ordinary["sum"]), "bytes in an ordinary post-quantum connection", "Five ML-DSA-44 signatures and two keys"),
                  (f"{refused} of {len(r.attacks)}", "attacks refused with all checks in place"),
-                 (f"{daily[0]:.0f}%", "of visits can use the small form if clients update daily", "Hourly landmarks, 7-day certificates")]),
+                 (f"{daily[0]:.0f}%", "of visits can use the small form if clients update daily", f"Hourly landmarks. {daily[1]:.0f}% if the server also keeps its previous certificate")]),
         k.section(f"One proof replaces most of the signatures: {saved:.0f}% fewer bytes",
                   k.bars([("Ordinary certificate chain", split(r.ordinary)), ("Merkle form with signatures", split(r.large)), ("Merkle form with a landmark", small_parts)],
                          series=[name for name, _ in kinds], unit="bytes", stacked=True),
@@ -82,13 +87,14 @@ def results_page(r):
         k.section(f"Clients that update daily can use the small form in {daily[0]:.0f} of 100 visits",
                   k.bars([(f"Update {u}, {l} landmarks", [r.share[(u, l, False)], r.share[(u, l, True)]]) for u in ("every hour", "every day", "every week") for l in ("hourly", "daily")],
                          series=("Server keeps only its newest certificate", "Server also keeps the one before"), unit="%", top=100, digits=1),
-                  "A client can use the small form only if it already holds a landmark that contains the certificate. A server that keeps its old certificate until it expires gives clients more time.",
+                  "A client can use the small form only if it already holds a landmark that contains the certificate. The draft recommends that a server keeps its old certificate until it expires. "
+                  f"With daily updates and hourly landmarks that raises the share from {daily[0]:.0f}% to {daily[1]:.0f}%.",
                   f"Updates cost bytes too. With hourly landmarks a client follows {update['subtrees']} hashes, {number(update['hash_bytes'])} bytes. This client doesn't trust the publisher, so a full update also brings {number(update['proof_bytes'])} bytes of proofs that connect those hashes to a co-signed tree.",
                   note=f"{number(r.simulate['clients'])} simulated clients, {r.simulate['visits_each']} {'visit' if r.simulate['visits_each'] == 1 else 'visits'} each. Certificates live 7 days and are renewed after 75% of that time. This is a model of time, without sockets."),
         k.section("Each attack was refused, and got through once its check was removed",
                   k.grid(["All checks", "One check removed"], [(a["title"], [("good", "Refused", a["reason"]) if a["refused"] else ("bad", "Accepted"), ("bad", "Got through", f"without: {through[a['name']]}") if a["name"] in through else ("none", "Not tried")]) for a in r.attacks],
                          corner="Attack", legend=[("good", "Refused or noticed"), ("bad", "Got through")]),
-                  note=f"{len(r.attacks)} attacks on the client, the co-signers, the monitor and the authority. {len(r.checks['checks'])} checks were deleted one at a time from a copy of the code. This shows that each check does work that no other check does."),
+                  note=f"{len(r.attacks)} attacks on the client and the co-signers. {len(r.checks['checks'])} checks were deleted one at a time from a copy of the code. This shows that each check does work that no other check does."),
     ]
     if noticed:
         parts.append(k.section(f"A monitor that looks every second noticed a surprise certificate after {noticed[1][0]:.1f} seconds",
@@ -99,7 +105,8 @@ def results_page(r):
         k.section(f"Checking a proof takes {ms(proof_check)} ms, and checking one signature {ms(steps['one ML-DSA-44 signature check']['median_ms'])} ms",
                   k.table(["Step", "Median (ms)", "95% are below (ms)"], [(name[0].upper() + name[1:], s["median_ms"], s["p95_ms"]) for name, s in steps.items()], f"A log of {number(r.timing['log_entries'])} entries, one process, no network."),
                   k.table(["Entries in the tree", "Make a proof (ms)", "Check a proof (ms)", "Check consistency (ms)"], [(number(s["entries"]), s["make_proof"]["median_ms"], s["check_proof"]["median_ms"], s["check_consistency"]["median_ms"]) for s in r.timing["by_size"]], "Median times for the tree alone."),
-                  "Most of the time for a whole certificate goes into reading its fields in Python. For that reason the small form isn't faster here than the five signature checks of an ordinary connection. What it saves is bytes.",
+                  f"A complete check of the small form took {ms(steps['check the small form (client, with the handshake signature)']['median_ms'])} ms. Most of that is Python code that decodes the certificate and applies the other rules. "
+                  "For that reason the small form isn't faster here than the five signature checks of an ordinary connection. What it saves is bytes.",
                   note="Python on one laptop, in a container, while other programs were running. Use the times to compare the steps, not as a speed record."),
         k.section("How it was measured",
                   "The authority, two co-signers, a monitor, a publisher, a web server and three clients ran in separate containers on two closed networks. The code follows revision 09 of the IETF draft draft-ietf-plants-merkle-tree-certs. The tree code matches the worked examples in the draft, "
@@ -110,7 +117,7 @@ def results_page(r):
                   "No browser or public certificate authority was involved, and the authority's key was never added to any trust store."),
     ]
     lead = (f"A web server that shows a proof instead of signatures sends {number(r.small['sum'])} bytes of keys, signatures and proof, against {number(r.ordinary['sum'])} with ordinary post-quantum certificates. "
-            f"The client refused all {len(r.attacks)} attacks tried. The saving works only for clients that fetched a recent landmark beforehand.") if refused == len(r.attacks) else "Some attacks were not refused. See below."
+            f"The client and the co-signers refused all {len(r.attacks)} attacks. The saving works only for clients that fetched a recent landmark beforehand.") if refused == len(r.attacks) else "Some attacks were not refused. See below."
     return k.page(TITLE, lead, *parts, project=TITLE, tagline=TAGLINE,
                   links=[("The story", "story.html"), ("The code", f"https://github.com/DarshanC27/{SLUG}"), ("All projects", "https://darshanc27.github.io/post-quantum-lab/")])
 
@@ -168,9 +175,9 @@ def project(r):
         "id": "P03", "slug": SLUG, "title": TITLE, "tagline": TAGLINE,
         "question": "How many bytes does a web server save when its certificate carries one Merkle proof instead of signatures, and does a client still refuse every forgery?",
         "answer": f"The small certificate needs {number(r.small['sum'])} bytes of keys, signatures and proof in each connection, against {number(r.ordinary['sum'])} for an ordinary chain signed with ML-DSA-44. "
-                  f"The client, the co-signers and the monitor refused or noticed {refused} of {len(r.attacks)} attacks. "
-                  f"If clients update daily, {r.share[('every day', 'hourly', False)]:.0f} of 100 visits can use the small form; the others need a larger one.",
-        "headline": [{"value": number(r.small["sum"]), "label": f"bytes in one connection, against {number(r.ordinary['sum'])}"}, {"value": f"{refused} of {len(r.attacks)}", "label": "attacks refused or noticed"},
+                  f"The client and the co-signers refused {refused} of {len(r.attacks)} attacks. "
+                  f"If clients update daily, {r.share[('every day', 'hourly', False)]:.0f} of 100 visits can use the small form, or {r.share[('every day', 'hourly', True)]:.0f} if the server also keeps its previous certificate.",
+        "headline": [{"value": number(r.small["sum"]), "label": f"bytes in one connection, against {number(r.ordinary['sum'])}"}, {"value": f"{refused} of {len(r.attacks)}", "label": "attacks refused"},
                      {"value": f"{r.share[('every day', 'hourly', False)]:.0f}%", "label": "of visits can use the small form with daily updates"}],
         "steps": STEPS,
         "stack": ["Python 3.13", "cryptography 51", "OpenSSL 4.1", "pytest", "Docker"], "algorithms": ["ML-DSA-44", "SHA-256", "Merkle trees"],

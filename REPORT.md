@@ -11,8 +11,8 @@ This project asks two things. How many bytes does that save? And does the client
 ## The short answer
 
 - **Size.** 4,372 bytes of keys, signatures and proof in each connection, against 14,724 for an ordinary chain. That is 70% less, in a tree of 1,048,576 certificates.
-- **Safety.** All 31 attacks were refused or noticed. Each of the 25 checks behind that is needed: deleting any one of them let an attack through.
-- **The condition.** The small certificate works only for a client that already has a recent landmark. With hourly landmarks and daily updates that is 90 of 100 visits. The others need the large certificate, which has 11,632 bytes of keys, signatures and proof.
+- **Safety.** All 31 attacks were refused by the client or the co-signers. Each of the 25 checks behind that is needed: deleting any one of them let an attack through.
+- **The condition.** The small certificate works only for a client that already has a recent landmark. With hourly landmarks and daily updates that is 90 of 100 visits, or 100 if the server also keeps its previous certificate, as the draft recommends. The others need the large certificate, which has 11,632 bytes of keys, signatures and proof.
 
 ## What was built
 
@@ -81,7 +81,7 @@ Share of visits in which the client already had a landmark for the server's cert
 | every hour | hourly | 99.2% | 100.0% |
 | every hour | daily | 90.1% | 100.0% |
 | every day | hourly | 90.1% | 100.0% |
-| every day | daily | 81.0% | 100.0% |
+| every day | daily | 81.0% | 99.9% |
 | every week | hourly | 37.3% | 62.1% |
 | every week | daily | 30.8% | 55.4% |
 
@@ -91,7 +91,7 @@ Updates cost bytes as well. With hourly landmarks and 7-day certificates a clien
 
 ### Attacks
 
-All 31 were refused by the complete code. Each one got through once the matching check was deleted.
+The complete code refused all 31. Each one got through once the matching check was deleted.
 
 | Attack | Who refused it | The check that stops it |
 |---|---|---|
@@ -127,7 +127,7 @@ All 31 were refused by the complete code. Each one got through once the matching
 | A real tree with a subtree that isn't part of it | co-signer | cosigner subtree in tree |
 | A tree of a log that the co-signer doesn't follow | co-signer | cosigner known log |
 
-Over the network, the live demo repeated 8 of these with real containers, including an authority that changes entry 5 of its own log. Both co-signers refused to sign that tree, and no new checkpoint could be published until the change was undone.
+The live demo played 8 tricks over the network, with real containers. The clients refused six of them. The monitor reported the seventh, a certificate for a name that isn't on the list. In the eighth, the authority changed entry 5 of its own log. Both co-signers refused to sign that tree, and no new checkpoint could be published until the change was undone.
 
 ### The monitor
 
@@ -148,7 +148,7 @@ A client can accept such a certificate in the meantime. A monitor makes misuse v
 | One ML-DSA-44 signature check | 0.12 | 0.19 |
 | Read and check 1,000 log entries (monitor) | 47.31 | 60.08 |
 
-Checking a proof of 20 hashes took 0.04 ms, and checking one signature took 0.12 ms. Most of the time for a whole certificate goes into reading its fields in Python. For that reason the small form isn't faster here than five signature checks in OpenSSL. Its advantage is size.
+Checking a proof of 20 hashes took 0.04 ms, and checking one signature took 0.12 ms. A complete check of the small form took 0.74 ms. Most of that is Python code that decodes the certificate and applies the other rules. For that reason the small form isn't faster here than five signature checks in OpenSSL. Its advantage is size.
 
 ## What follows the draft
 
