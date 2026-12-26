@@ -69,6 +69,8 @@ def tests(record, out):
     code, text = box("-m", "pytest", "-p", "no:cacheprovider", "-v", "--tb=short", "--no-header", "tests", show=False,
                      env=[f"LIVE_RECORD={Path(record).relative_to(ROOT).as_posix()}"])
     tail = text.strip().splitlines()[-1] if text.strip() else ""
+    if not re.search(r"\d+ (passed|failed|error)", tail):
+        sys.exit("The tests stopped before they were finished. The saved record is unchanged.\n" + text[-2000:])
     count = lambda word: int((re.search(rf"(\d+) {word}", tail) or [0, 0])[1])
     first = f"{count('passed')} passed, {count('failed') + count('error')} failed, {count('skipped')} skipped"
     names = [re.sub(r"\s+\[\s*\d+%\]$", "", x) for x in text.splitlines()]
