@@ -129,6 +129,8 @@ The complete code refused all 31. Each one got through once the matching check w
 
 The live demo played 8 tricks over the network, with real containers. The clients refused six of them. The monitor reported the seventh, a certificate for a name that isn't on the list. In the eighth, the authority changed entry 5 of its own log. Both co-signers refused to sign that tree, and no new checkpoint could be published until the change was undone.
 
+**Random damage.** With fixed seeds, the tests also altered 15,000 certificates, 3,000 landmark updates, 3,000 co-signing requests and 6,000 handshake messages. Bytes and values were replaced, removed, repeated or moved. Nothing false was believed or signed. One property showed up that the draft describes too (Sections 7.2 and 12.6). A client that already trusts the landmark for a certificate's subtree doesn't look at the signatures in the large form, so damage to those unused signatures goes unnoticed. The name, key, dates and serial number stay protected. Software must therefore not use a hash of the whole certificate as its identity.
+
 ### The monitor
 
 In the live demo the monitor looks every second. It reported a certificate for a name that nobody had asked for after 0.6 seconds.
@@ -195,7 +197,7 @@ The code follows `draft-ietf-plants-merkle-tree-certs-09` of 2 December 2026. Th
 - **Expiry of landmarks isn't signed.** The draft leaves the way landmarks are published open. In this project the client learns the expiry time from the publisher, without a signature. A dishonest publisher could stretch it. That matters only if the authority has also issued a certificate that lives too long, because the certificate's own dates are always checked.
 - **The co-signers and the monitor are honest here.** If the authority and both co-signers work together, they can show a client a false tree. The draft has the same limit. More independent co-signers make it harder.
 - **The update experiment is simple.** Visits, updates and renewals are spread evenly over time. Real browsers sleep, travel and go offline.
-- **31 attacks aren't all attacks.** They cover the cheating that the draft describes. No fuzzing was done.
+- **31 attacks aren't all attacks.** They cover the cheating that the draft describes. The random damage below them is a sample, and no coverage-guided fuzzer was used.
 
 ## Next steps
 
