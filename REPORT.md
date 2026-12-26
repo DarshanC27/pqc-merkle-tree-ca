@@ -32,7 +32,7 @@ In the live demo these parts run in 10 containers on two closed networks. The cl
 - **Sizes.** Real certificates were issued from real trees of up to 1,048,576 entries. 402 entries in the largest tree were checked, including the first and the last. Every size is the length of a part read back from an encoded certificate. Larger trees are calculated, and marked so.
 - **The ordinary certificate** was made with a separate library. It has the shape used on the web today, with ML-DSA-44 in every place: the server's certificate with two signed timestamps from public logs, and one intermediate certificate. The root is not sent.
 - **What is counted.** The handshake signature and the server's own key are counted on both sides, because both designs need them.
-- **Updates.** A model of time with 10,000 clients and a fixed random seed. There are no sockets in it. Certificates live 7 days and are renewed after 75% of that time, as the draft suggests. Where a formula exists, the result agrees with it to within 0.1 percentage points.
+- **Updates.** A model of time with 10,000 clients and a fixed random seed. There are no sockets in it. Certificates live 7 days and are renewed after 75% of that time, as the draft suggests. The same shares can be calculated without chance. All twelve results agree with the calculation to within 0.1 percentage points.
 - **Attacks.** Each attack runs against the complete code, and against 25 copies in which one line, one check, was deleted.
 - **Times.** Python in one container, on a laptop that was busy with other work. They are good for comparing steps and not for judging speed.
 

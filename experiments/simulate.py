@@ -30,15 +30,17 @@ def visit(rng, update, step, keep_old, life=LIFE):
     return usable(now, issued, updated, step, life) or keep_old and usable(now, issued - life * RENEW, updated, step, life)
 
 
-def expected(update, step, life=LIFE, n=400):
-    """The same question without chance, when the server keeps only its newest certificate: the share of all ages of the
-    certificate, of the client's last update and of the wait for a landmark, in which age >= update + wait."""
-    renew, total = life * RENEW, 0
+def expected(update, step, keep_old, life=LIFE, n=400):
+    """The same question without chance. A certificate becomes usable `late` hours after its issue: the time since the client's
+    last update plus the wait for a landmark. From then on it works until the server drops it: at its renewal, or at its expiry
+    if the server keeps old certificates. One is issued every `renew` hours, so the share is that time divided by `renew`."""
+    renew = life * RENEW
+    dropped, total = life if keep_old else renew, 0
     for i in range(n):
         for j in range(n):
             late = (i + 0.5) / n * update + (j + 0.5) / n * step
-            total += max(0.0, renew - late)
-    return total / (n * n * renew)
+            total += min(1.0, max(0.0, dropped - late) / renew)
+    return total / (n * n)
 
 
 def main(quick=False, seed=20261226):
@@ -51,7 +53,7 @@ def main(quick=False, seed=20261226):
                 for _ in range(visits):
                     shares.append(sum(visit(rng, update, step, keep_old) for _ in range(CLIENTS)) / CLIENTS)
                 rows.append({"update": every, "landmarks": name, "server_keeps_old": keep_old, "share": round(sum(shares) / visits, 4),
-                             "lowest_round": min(shares), "highest_round": max(shares), "calculated": None if keep_old else round(expected(update, step), 4)})
+                             "lowest_round": min(shares), "highest_round": max(shares), "calculated": round(expected(update, step, keep_old), 4)})
     return {"clients": CLIENTS, "visits_each": visits, "certificate_life_hours": LIFE, "renewed_after_hours": LIFE * RENEW, "seed": seed, "rows": rows}
 
 

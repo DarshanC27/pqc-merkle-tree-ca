@@ -52,5 +52,4 @@ def test_the_simulation_repeats_and_agrees_with_the_calculation():
     assert first == simulate.main(quick=True)
     assert first != simulate.main(quick=True, seed=1)
     for row in first["rows"]:
-        if row["calculated"]:
-            assert abs(row["share"] - row["calculated"]) < 0.02, row  # four standard errors for 10,000 visits
+        assert abs(row["share"] - row["calculated"]) < 0.02, row  # four standard errors for 10,000 visits
