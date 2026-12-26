@@ -17,7 +17,7 @@ from cryptography.x509.oid import NameOID
 
 from mtc import CA_ID, COSIGNER_A, COSIGNER_B, cert, client, cosign, log_id, merkle, proof, wire
 from mtc.der import INT, OCTETS, OID, SEQ, Reader, oid, tlv
-from tests.world import DAY, NOW
+from tests.world import DAY, HOUR, NOW, World
 
 HASH = merkle.SIZE
 MIB = 1 << 20
@@ -143,6 +143,22 @@ def landmark_shapes(n=MIB, tries=2000):
     return {"new_entries": n, "random_starts": tries, "longest_proof_bytes": {str(k): v for k, v in sorted(seen.items())}}
 
 
+def landmark_update(each_hour=20):
+    """What a client downloads to be ready for every valid certificate: a landmark each hour, for certificates that live 7 days."""
+    w = World()
+    for _ in range(7 * 24 + 1):
+        w.now += HOUR
+        for i in range(each_hour):
+            w.ca.add([w.names[i]], w.site.info)
+        assert w.ca.checkpoint()
+        w.ca.add_landmark()
+    bundle = w.ca.bundle()
+    w.client.update(bundle, w.now)
+    return {"landmarks": len(bundle["landmarks"]) - 1, "subtrees": len(bundle["proofs"]), "hash_bytes": sum(len(p[2]) for p in bundle["proofs"]),
+            "proof_bytes": sum(HASH * len(p[3]) for p in bundle["proofs"]), "signature_bytes": sum(len(s[2]) for s in bundle["signatures"]),
+            "sent_as_json": len(wire.dumps(bundle))}
+
+
 def main(quick=False):
     signers = [cosign.Signer(i) for i in (CA_ID, COSIGNER_A, COSIGNER_B)]
     sizes = [1000, 10_000, 65_536] if quick else [1000, 10_000, 65_536, 100_000, 1_000_000, MIB]
@@ -150,7 +166,7 @@ def main(quick=False):
     rows = [measure(tree, template, info, key, n, 50 if quick else 400, signers) for n in sizes]
     rows += [calculated(n, rows[0]) for n in ([MIB] if quick else []) + [4 * MIB, 16 * MIB]]
     common = ordinary_parts()
-    return {"quick": quick, "ordinary": common, "trees": rows, "landmark_shapes": landmark_shapes(),
+    return {"quick": quick, "ordinary": common, "trees": rows, "landmark_shapes": landmark_shapes(), "landmark_update": landmark_update(),
             "log_entry_bytes": entry, "ordinary_certificate_bytes": common["certificates"][0],
             "build": {"entries": max(sizes), "seconds": round(seconds, 1), "peak_memory_mib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)},
             "expected": {"ordinary": 14_724, "landmark_at_a_million": 4372}}

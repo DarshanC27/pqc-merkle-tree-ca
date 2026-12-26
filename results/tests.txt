@@ -1,0 +1,168 @@
+160 passed, 0 failed, 0 skipped
+python run.py tests, 2026-12-26, 160 passed in 129.21s (0:02:09)
+
+============================= test session starts ==============================
+collecting ... collected 160 items
+
+tests/test_checks.py::test_every_attack_is_refused[altered_proof_small] PASSED
+tests/test_checks.py::test_every_attack_is_refused[altered_proof_large] PASSED
+tests/test_checks.py::test_every_attack_is_refused[wrong_root] PASSED
+tests/test_checks.py::test_every_attack_is_refused[made_up_signatures] PASSED
+tests/test_checks.py::test_every_attack_is_refused[expired_landmark] PASSED
+tests/test_checks.py::test_every_attack_is_refused[expired_certificate] PASSED
+tests/test_checks.py::test_every_attack_is_refused[other_site] PASSED
+tests/test_checks.py::test_every_attack_is_refused[stolen_certificate] PASSED
+tests/test_checks.py::test_every_attack_is_refused[revoked] PASSED
+tests/test_checks.py::test_every_attack_is_refused[revoked_with_new_serial] PASSED
+tests/test_checks.py::test_every_attack_is_refused[one_cosigner] PASSED
+tests/test_checks.py::test_every_attack_is_refused[same_cosigner_twice] PASSED
+tests/test_checks.py::test_every_attack_is_refused[authority_missing] PASSED
+tests/test_checks.py::test_every_attack_is_refused[rewritten_history] PASSED
+tests/test_checks.py::test_every_attack_is_refused[two_trees] PASSED
+tests/test_checks.py::test_every_attack_is_refused[hidden_log] PASSED
+tests/test_checks.py::test_every_attack_is_refused[other_issuer] PASSED
+tests/test_checks.py::test_every_attack_is_refused[unknown_critical_extension] PASSED
+tests/test_checks.py::test_every_attack_is_refused[inner_algorithm] PASSED
+tests/test_checks.py::test_every_attack_is_refused[outer_algorithm] PASSED
+tests/test_checks.py::test_every_attack_is_refused[after_proof] PASSED
+tests/test_checks.py::test_every_attack_is_refused[after_certificate] PASSED
+tests/test_checks.py::test_every_attack_is_refused[false_tree] PASSED
+tests/test_checks.py::test_every_attack_is_refused[false_landmark] PASSED
+tests/test_checks.py::test_every_attack_is_refused[landmark_cosigner_twice] PASSED
+tests/test_checks.py::test_every_attack_is_refused[ask_changed_past] PASSED
+tests/test_checks.py::test_every_attack_is_refused[ask_same_size] PASSED
+tests/test_checks.py::test_every_attack_is_refused[ask_smaller] PASSED
+tests/test_checks.py::test_every_attack_is_refused[ask_stranger] PASSED
+tests/test_checks.py::test_every_attack_is_refused[ask_false_subtree] PASSED
+tests/test_checks.py::test_every_attack_is_refused[ask_unknown_log] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[nothing-after-certificate] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[inner-algorithm] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[outer-algorithm] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[not-revoked] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[known-log] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[issuer] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[landmark-not-expired] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[proof-reaches-landmark] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[dates] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[name] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[critical-extensions] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[signature-is-valid] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[authority-signed] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[enough-cosigners] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[server-holds-key] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[landmark-cosigner-once] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[landmark-cosigned] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[landmark-in-cosigned-tree] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[cosigner-known-log] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[cosigner-authority-signed] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[cosigner-history-unchanged] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[cosigner-subtree-in-tree] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[index-in-subtree] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[nothing-after-proof] PASSED
+tests/test_checks.py::test_without_this_check_an_attack_gets_through[each-cosigner-once] PASSED
+tests/test_checks.py::test_the_six_kinds_of_cheating_in_the_plan_are_all_tried PASSED
+tests/test_checks.py::test_careless_cosigners_let_a_rewritten_history_reach_an_honest_client PASSED
+tests/test_experiments.py::test_an_ordinary_connection_carries_14724_bytes_of_signatures_and_keys PASSED
+tests/test_experiments.py::test_a_landmark_certificate_in_a_tree_of_a_million_carries_4372_bytes PASSED
+tests/test_experiments.py::test_the_drafts_two_subtrees_save_one_hash_when_a_landmark_starts_at_zero PASSED
+tests/test_experiments.py::test_the_large_form_adds_three_signatures PASSED
+tests/test_experiments.py::test_calculated_sizes_agree_with_measured_ones PASSED
+tests/test_experiments.py::test_when_the_small_form_works PASSED
+tests/test_experiments.py::test_the_simulation_repeats_and_agrees_with_the_calculation PASSED
+tests/test_formats.py::test_the_code_names_its_draft PASSED
+tests/test_formats.py::test_trust_anchor_ids_match_the_examples_in_their_draft PASSED
+tests/test_formats.py::test_badly_encoded_trust_anchor_ids_are_refused[] PASSED
+tests/test_formats.py::test_badly_encoded_trust_anchor_ids_are_refused[80] PASSED
+tests/test_formats.py::test_badly_encoded_trust_anchor_ids_are_refused[8001] PASSED
+tests/test_formats.py::test_badly_encoded_trust_anchor_ids_are_refused[81fd] PASSED
+tests/test_formats.py::test_badly_encoded_trust_anchor_ids_are_refused[81fd5980] PASSED
+tests/test_formats.py::test_the_signed_message_is_laid_out_as_in_section_5_3_1 PASSED
+tests/test_formats.py::test_a_signature_counts_only_for_its_own_signer_log_place_and_time PASSED
+tests/test_formats.py::test_the_log_entry_follows_section_5_2_1 PASSED
+tests/test_formats.py::test_our_public_key_encoding_is_the_library_one PASSED
+tests/test_formats.py::test_both_forms_say_the_same PASSED
+tests/test_formats.py::test_other_software_can_read_the_certificates PASSED
+tests/test_formats.py::test_the_proof_format_reads_back PASSED
+tests/test_formats.py::test_co_signers_in_the_wrong_order_are_refused PASSED
+tests/test_formats.py::test_only_the_shortest_der_is_read[3081030201-a long length where a short one fits] PASSED
+tests/test_formats.py::test_only_the_shortest_der_is_read[30800201010000-no length] PASSED
+tests/test_formats.py::test_only_the_shortest_der_is_read[300402020001-a padded number] PASSED
+tests/test_formats.py::test_only_the_shortest_der_is_read[3003020101ff-bytes after the end] PASSED
+tests/test_formats.py::test_only_the_shortest_der_is_read[30050201-too short] PASSED
+tests/test_formats.py::test_only_the_shortest_der_is_read[310302010130-another tag] PASSED
+tests/test_formats.py::test_times PASSED
+tests/test_formats.py::test_changing_any_byte_of_a_certificate_makes_the_client_refuse[large] PASSED
+tests/test_formats.py::test_changing_any_byte_of_a_certificate_makes_the_client_refuse[small] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[1] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[2] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[3] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[4] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[5] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[6] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[7] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[8] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[9] PASSED
+tests/test_live.py::test_each_step_of_the_data_flow_happened[10] PASSED
+tests/test_live.py::test_clients_with_new_landmarks_get_the_small_form_and_others_the_large_one PASSED
+tests/test_live.py::test_clients_can_reach_only_the_publisher_and_the_web_server PASSED
+tests/test_live.py::test_every_cheat_over_the_network_was_refused_or_noticed[0] PASSED
+tests/test_live.py::test_every_cheat_over_the_network_was_refused_or_noticed[1] PASSED
+tests/test_live.py::test_every_cheat_over_the_network_was_refused_or_noticed[2] PASSED
+tests/test_live.py::test_every_cheat_over_the_network_was_refused_or_noticed[3] PASSED
+tests/test_live.py::test_every_cheat_over_the_network_was_refused_or_noticed[4] PASSED
+tests/test_live.py::test_every_cheat_over_the_network_was_refused_or_noticed[5] PASSED
+tests/test_live.py::test_every_cheat_over_the_network_was_refused_or_noticed[6] PASSED
+tests/test_live.py::test_every_cheat_over_the_network_was_refused_or_noticed[7] PASSED
+tests/test_merkle.py::test_the_drafts_accumulated_vectors PASSED
+tests/test_merkle.py::test_roots_match_published_certificate_transparency_data[1] PASSED
+tests/test_merkle.py::test_roots_match_published_certificate_transparency_data[2] PASSED
+tests/test_merkle.py::test_roots_match_published_certificate_transparency_data[3] PASSED
+tests/test_merkle.py::test_roots_match_published_certificate_transparency_data[4] PASSED
+tests/test_merkle.py::test_roots_match_published_certificate_transparency_data[5] PASSED
+tests/test_merkle.py::test_roots_match_published_certificate_transparency_data[6] PASSED
+tests/test_merkle.py::test_roots_match_published_certificate_transparency_data[7] PASSED
+tests/test_merkle.py::test_roots_match_published_certificate_transparency_data[8] PASSED
+tests/test_merkle.py::test_an_empty_tree_hashes_nothing PASSED
+tests/test_merkle.py::test_the_seven_leaf_example_of_rfc_9162 PASSED
+tests/test_merkle.py::test_every_entry_verifies_in_every_tree_of_1_to_1000 PASSED
+tests/test_merkle.py::test_every_pair_of_sizes_up_to_200_is_consistent_and_a_changed_entry_is_caught PASSED
+tests/test_merkle.py::test_changing_any_byte_of_a_proof_makes_it_fail[2] PASSED
+tests/test_merkle.py::test_changing_any_byte_of_a_proof_makes_it_fail[3] PASSED
+tests/test_merkle.py::test_changing_any_byte_of_a_proof_makes_it_fail[5] PASSED
+tests/test_merkle.py::test_changing_any_byte_of_a_proof_makes_it_fail[7] PASSED
+tests/test_merkle.py::test_changing_any_byte_of_a_proof_makes_it_fail[8] PASSED
+tests/test_merkle.py::test_changing_any_byte_of_a_proof_makes_it_fail[13] PASSED
+tests/test_merkle.py::test_changing_any_byte_of_a_proof_makes_it_fail[31] PASSED
+tests/test_merkle.py::test_changing_any_byte_of_a_proof_makes_it_fail[100] PASSED
+tests/test_merkle.py::test_changing_any_byte_of_a_proof_makes_it_fail[1000] PASSED
+tests/test_merkle.py::test_shorter_and_longer_proofs_fail PASSED
+tests/test_merkle.py::test_validity_and_covering_of_very_large_trees PASSED
+tests/test_merkle.py::test_the_working_groups_proofs_for_trees_of_up_to_2_to_the_64 PASSED
+tests/test_merkle.py::test_covering_two_subtrees_are_enough_for_any_interval PASSED
+tests/test_merkle.py::test_a_tree_that_is_broken_on_purpose_is_caught[leaves without their own prefix] PASSED
+tests/test_merkle.py::test_a_tree_that_is_broken_on_purpose_is_caught[inner nodes without their own prefix] PASSED
+tests/test_merkle.py::test_a_tree_that_is_broken_on_purpose_is_caught[a tree that is split in the middle] PASSED
+tests/test_merkle.py::test_a_tree_that_is_broken_on_purpose_is_caught[a verifier that forgets the right-hand edge] PASSED
+tests/test_merkle.py::test_a_tree_that_is_broken_on_purpose_is_caught[a consistency check that looks only at the new root] PASSED
+tests/test_system.py::test_only_names_on_the_list_are_issued PASSED
+tests/test_system.py::test_a_request_must_be_signed_with_the_new_key PASSED
+tests/test_system.py::test_the_log_survives_a_restart PASSED
+tests/test_system.py::test_an_entry_larger_than_the_draft_allows_is_refused PASSED
+tests/test_system.py::test_every_entry_gets_both_forms_and_the_client_accepts_them PASSED
+tests/test_system.py::test_a_checkpoint_is_not_published_until_both_cosigners_have_signed PASSED
+tests/test_system.py::test_landmarks_follow_section_6_4 PASSED
+tests/test_system.py::test_an_hourly_landmark_and_a_week_of_life_give_at_most_169_landmarks PASSED
+tests/test_system.py::test_a_client_uses_a_landmark_until_it_expires PASSED
+tests/test_system.py::test_unreadable_landmark_updates_are_refused PASSED
+tests/test_system.py::test_a_cosigner_remembers_after_a_restart PASSED
+tests/test_system.py::test_a_cosigner_follows_an_honest_log_of_any_shape PASSED
+tests/test_system.py::test_a_broken_request_is_refused_and_changes_nothing PASSED
+tests/test_system.py::test_a_quiet_log_gives_no_alert PASSED
+tests/test_system.py::test_the_monitor_reports_a_name_that_should_not_be_there PASSED
+tests/test_system.py::test_the_monitor_reports_an_expected_name_with_a_strange_key PASSED
+tests/test_system.py::test_the_monitor_reports_entries_it_cannot_read PASSED
+tests/test_system.py::test_the_monitor_sees_that_the_log_is_not_what_was_signed PASSED
+tests/test_system.py::test_the_monitor_sees_two_trees_of_one_size PASSED
+tests/test_system.py::test_a_signature_the_monitor_cannot_verify_is_reported PASSED
+
+======================= 160 passed in 129.21s (0:02:09) ========================

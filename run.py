@@ -39,7 +39,8 @@ def box(*command, memory="900m", show=False, env=()):
     """Run one command in a container without a network and without the right to change any file. Returns what it printed."""
     began = time.time()
     process = subprocess.Popen(["docker", "run", "--rm", "--name", f"pqclab-p03-box-{os.getpid()}", "--network", "none", "--memory", memory, "--cpus", "4",
-                                "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--read-only", "--tmpfs", "/tmp:size=256m",
+                                "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--read-only", "--user", "10001:10001",
+                                "--tmpfs", "/tmp:mode=1777,size=256m", "-e", "HOME=/tmp",
                                 *(x for e in env for x in ("-e", e)), "-v", f"{ROOT}:/work:ro", IMAGE, "python", *command],
                                stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
     printed = []
@@ -104,10 +105,11 @@ def main(what):
         ok = tests(WORK / "live" / "live.json", RESULTS)
         sys.exit(not ok)
     out.mkdir(parents=True, exist_ok=True)
+    began = time.time()
     live(out, 4 if what == "quick" else 20)
     ok = tests(out / "live.json", out)
     experiments(out, what == "quick")
-    (out / "machine.json").write_text(json.dumps({"date": str(date.today()), "system": platform.system(), "processors": os.cpu_count(), "image": IMAGE}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (out / "machine.json").write_text(json.dumps({"date": str(date.today()), "system": platform.system(), "processors": os.cpu_count(), "minutes": round((time.time() - began) / 60)}, indent=1) + "\n", encoding="utf-8", newline="\n")
     report(out, ROOT if what == "all" else out)
     sys.exit(not ok)
 
